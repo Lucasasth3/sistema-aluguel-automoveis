@@ -4,7 +4,7 @@ Projeto acadêmico de gestão de pedidos de aluguel de automóveis.
 
 ## Estado atual
 
-Servidor Express, página inicial em EJS e configuração de conexão com MongoDB. As funcionalidades de cadastro ainda não foram implementadas.
+Servidor Express, página inicial em EJS, conexão com MongoDB e modelo de cliente com validações. As telas e operações de cadastro ainda não foram implementadas.
 
 ## Estrutura
 
