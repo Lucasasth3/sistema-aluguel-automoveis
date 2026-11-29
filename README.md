@@ -4,7 +4,7 @@ Projeto acadêmico de gestão de pedidos de aluguel de automóveis.
 
 ## Estado atual
 
-Servidor Express e página inicial em EJS. A conexão com MongoDB e as funcionalidades de cadastro ainda não foram implementadas.
+Servidor Express, página inicial em EJS e configuração de conexão com MongoDB. As funcionalidades de cadastro ainda não foram implementadas.
 
 ## Estrutura
 
@@ -35,6 +35,8 @@ docs/
 
 ## Executar localmente
 
+Copie `.env.example` para `.env` e preencha `MONGODB_URI` com a URI do MongoDB Atlas, incluindo o nome do banco. O arquivo `.env` não deve ser versionado.
+
 Instale as dependências e inicie o servidor:
 
 ```bash
@@ -43,3 +45,5 @@ npm run dev
 ```
 
 Acesse http://localhost:3000. Para executar sem reinício automático, use `npm start`.
+
+O servidor só começa a receber requisições depois de conectar ao banco. Se a conexão falhar, confira a URI, o usuário do banco e o acesso de rede no Atlas.
