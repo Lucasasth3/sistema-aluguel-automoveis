@@ -4,7 +4,7 @@ Projeto acadêmico de gestão de pedidos de aluguel de automóveis.
 
 ## Estado atual
 
-Servidor Express, página inicial em EJS, conexão com MongoDB e modelo de cliente com validações. As telas e operações de cadastro ainda não foram implementadas.
+Servidor Express com HTML, CSS e JavaScript, conexão com MongoDB e cadastro de clientes com até três vínculos empregatícios. Listagem, edição, exclusão e autenticação ainda não foram implementadas.
 
 ## Estrutura
 
@@ -47,3 +47,17 @@ npm run dev
 Acesse http://localhost:3000. Para executar sem reinício automático, use `npm start`.
 
 O servidor só começa a receber requisições depois de conectar ao banco. Se a conexão falhar, confira a URI, o usuário do banco e o acesso de rede no Atlas.
+
+## Organização MVC
+
+- `src/models`: dados e validações do Mongoose.
+- `src/controllers`: tratamento das requisições.
+- `src/views`: páginas HTML.
+- `src/routes`: endereços da aplicação.
+- `public/css` e `public/js`: estilos e JavaScript do navegador.
+
+O Express entrega as páginas HTML. O formulário usa `fetch` para enviar JSON ao controller, que valida e grava o cliente no MongoDB.
+
+## Cadastro de clientes
+
+Acesse http://localhost:3000/clientes/novo. O [roteiro de validação](docs/validacao-clientes.md) descreve como conferir o cadastro, a persistência e os erros de preenchimento.
