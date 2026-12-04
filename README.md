@@ -4,7 +4,7 @@ Projeto acadêmico de gestão de pedidos de aluguel de automóveis.
 
 ## Estado atual
 
-Servidor Express com HTML, CSS e JavaScript, conexão com MongoDB e cadastro, consulta, edição e exclusão de clientes com até três vínculos empregatícios. A autenticação ainda não foi implementada.
+Servidor Express com HTML, CSS e JavaScript, conexão com MongoDB e cadastro, consulta, edição e exclusão de clientes com até três vínculos empregatícios. Cadastro de usuários, login, logout e restrições por perfil implementados.
 
 ## Estrutura
 
@@ -67,7 +67,7 @@ Acesse http://localhost:3000/clientes para ver a lista em ordem alfabética. O l
 
 As páginas HTML usam `GET /api/clientes` para a lista e `GET /api/clientes/:id` para os detalhes. Um identificador inválido recebe HTTP 400; um cliente inexistente recebe HTTP 404. A lista exibe uma mensagem quando não há cadastros.
 
-Esta versão é um incremento local: as rotas ainda não têm autenticação. A restrição por perfil será implementada antes da entrega final.
+As rotas de clientes exigem autenticação. Clientes acessam somente o próprio cadastro; agentes podem gerenciar todos os clientes.
 
 ## Edição de clientes
 
@@ -78,3 +78,19 @@ As mesmas validações do cadastro são aplicadas antes da gravação. Em caso d
 ## Exclusão de clientes
 
 Nos dados do cliente, clique em **Excluir cliente** e confirme a exclusão. Ao cancelar a confirmação, o registro é preservado. Após excluir, o sistema retorna à lista. A operação usa `DELETE /api/clientes/:id` e remove definitivamente o cadastro do MongoDB.
+
+## Usuários e acesso
+
+Em `/cadastro`, informe nome, e-mail, senha de 8 a 128 caracteres e perfil cliente ou agente. Depois, entre em `/entrar`. Nesta aplicação acadêmica, o perfil é escolhido no cadastro, sem painel administrativo. A identificação da empresa ou banco do agente será acrescentada no cadastro de agentes.
+
+Ao entrar como cliente, preencha seus dados em **Cadastrar cliente**. Cada conta de cliente pode ter apenas um cadastro pessoal. Os cadastros anteriores à autenticação permanecem disponíveis para os agentes, pois ainda não estão associados a uma conta.
+
+Senhas são armazenadas com salt aleatório e hash scrypt. As sessões ficam no MongoDB, com duração de oito horas. O cookie é HttpOnly e SameSite Strict; em produção exige HTTPS. O botão **Sair** fica na página inicial.
+
+Defina `SESSION_SECRET` no `.env` com um valor aleatório de pelo menos 32 caracteres. Para gerar um valor, execute:
+
+```bash
+node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"
+```
+
+Tecnologias: Node.js, Express, HTML, CSS, JavaScript, Mongoose, MongoDB, express-session e connect-mongo. As funções de hash usam o módulo nativo `node:crypto`.

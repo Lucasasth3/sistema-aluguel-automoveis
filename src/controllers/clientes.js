@@ -45,6 +45,10 @@ function obterDados(corpo = {}) {
 }
 
 function responderErroAoSalvar(erro, res) {
+  if (erro.code === 11000) {
+    return res.status(409).json({ erros: ['Sua conta já possui um cadastro de cliente. Consulte ou edite seus dados.'] })
+  }
+
   if (erro.name === 'ValidationError') {
     const mensagens = []
 
@@ -70,6 +74,8 @@ export async function cadastrarCliente(req, res) {
   }
 
   try {
+    if (req.session.usuario.perfil === 'cliente') dados.usuario = req.session.usuario.id
+    await Cliente.init()
     await Cliente.create(dados)
     res.status(201).json({ mensagem: 'Cliente cadastrado com sucesso.' })
   } catch (erro) {
@@ -89,7 +95,7 @@ export async function atualizarCliente(req, res) {
   }
 
   try {
-    const cliente = await Cliente.findById(req.params.id)
+    const cliente = await Cliente.findOne(filtroCliente(req))
 
     if (!cliente) {
       return res.status(404).json({ erros: ['Cliente não encontrado.'] })
@@ -111,9 +117,9 @@ export function mostrarDetalhes(_req, res) {
   res.sendFile(fileURLToPath(new URL('../views/clientes/detalhes.html', import.meta.url)))
 }
 
-export async function listarClientes(_req, res) {
+export async function listarClientes(req, res) {
   try {
-    const clientes = await Cliente.find().select('nome cpf profissao').sort({ nome: 1 }).lean()
+    const clientes = await Cliente.find(filtroCliente(req)).select('nome cpf profissao').sort({ nome: 1 }).lean()
     res.json(clientes)
   } catch {
     res.status(500).json({ erros: ['Não foi possível consultar os clientes. Tente novamente.'] })
@@ -126,7 +132,7 @@ export async function consultarCliente(req, res) {
   }
 
   try {
-    const cliente = await Cliente.findById(req.params.id).select('-__v').lean()
+    const cliente = await Cliente.findOne(filtroCliente(req)).select('-__v').lean()
 
     if (!cliente) {
       return res.status(404).json({ erros: ['Cliente não encontrado.'] })
@@ -144,7 +150,7 @@ export async function excluirCliente(req, res) {
   }
 
   try {
-    const cliente = await Cliente.findByIdAndDelete(req.params.id)
+    const cliente = await Cliente.findOneAndDelete(filtroCliente(req))
 
     if (!cliente) {
       return res.status(404).json({ erros: ['Cliente não encontrado.'] })
@@ -154,4 +160,11 @@ export async function excluirCliente(req, res) {
   } catch {
     res.status(500).json({ erros: ['Não foi possível excluir o cliente. Tente novamente.'] })
   }
+}
+
+function filtroCliente(req) {
+  const filtro = {}
+  if (req.params.id) filtro._id = req.params.id
+  if (req.session.usuario.perfil === 'cliente') filtro.usuario = req.session.usuario.id
+  return filtro
 }

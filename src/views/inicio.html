@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Aluguel de automóveis</title>
   <link rel="stylesheet" href="/css/style.css">
+  <script src="/js/inicio.js" defer></script>
 </head>
 <body>
   <header class="cabecalho">
@@ -13,15 +14,17 @@
   </header>
 
   <main>
+    <nav id="acesso-usuario" class="acoes" aria-label="Conta"><a class="voltar" href="/entrar">Entrar</a><a class="voltar" href="/cadastro">Criar conta</a></nav>
+    <p id="erro-sessao" role="status"></p>
     <p class="etiqueta">Projeto em desenvolvimento</p>
     <h1>Aluguel de automóveis</h1>
     <p class="descricao">Gestão de clientes, automóveis e pedidos de aluguel.</p>
 
     <section class="aviso" aria-labelledby="aviso-titulo">
       <h2 id="aviso-titulo">Clientes</h2>
-      <p>Cadastre e consulte os dados dos clientes e seus vínculos empregatícios.</p>
+      <p id="descricao-clientes">Cadastre e consulte os dados dos clientes e seus vínculos empregatícios.</p>
       <div class="acoes">
-        <a class="botao" href="/clientes">Consultar clientes</a>
+        <a id="consultar-clientes" class="botao" href="/clientes">Consultar clientes</a>
         <a class="voltar" href="/clientes/novo">Cadastrar cliente</a>
       </div>
     </section>

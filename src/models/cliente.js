@@ -18,6 +18,7 @@ const vinculoEmpregaticioSchema = new mongoose.Schema({
 }, { _id: false })
 
 const clienteSchema = new mongoose.Schema({
+  usuario: { type: mongoose.Schema.Types.ObjectId, ref: 'Usuario', unique: true, sparse: true },
   nome: {
     type: String,
     required: [true, 'Informe o nome.'],

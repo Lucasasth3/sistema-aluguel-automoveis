@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Entrar | Aluguel de automóveis</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="/js/autenticacao.js" defer></script>
+</head>
+<body>
+  <header class="cabecalho"><span class="marca" aria-hidden="true">A</span><a href="/">Aluguel de automóveis</a></header>
+  <main class="acesso">
+    <a class="voltar" href="/">Voltar ao início</a>
+    <h1>Entrar</h1>
+    <p id="mensagem" class="mensagem" role="status" hidden></p>
+    <noscript>Ative o JavaScript para acessar o sistema.</noscript>
+    <form id="acesso" class="formulario" data-operacao="entrar">
+      <fieldset>
+        <legend>Acesse sua conta</legend>
+        <div class="campos">
+          <div class="campo campo-inteiro">
+            <label for="email">E-mail</label>
+            <input id="email" name="email" type="email" autocomplete="username" maxlength="254" required>
+          </div>
+          <div class="campo campo-inteiro">
+            <label for="senha">Senha</label>
+            <input id="senha" name="senha" type="password" autocomplete="current-password" minlength="8" maxlength="128" required>
+          </div>
+        </div>
+      </fieldset>
+      <div class="acoes"><button class="botao" type="submit">Entrar</button><a class="voltar" href="/cadastro">Criar conta</a></div>
+    </form>
+  </main>
+</body>
+</html>

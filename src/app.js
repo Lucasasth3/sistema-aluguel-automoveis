@@ -3,6 +3,8 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import inicioRoutes from './routes/inicio.js'
 import clientesRoutes from './routes/clientes.js'
+import autenticacaoRoutes from './routes/autenticacao.js'
+import { criarSessao } from './config/sessao.js'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const app = express()
@@ -10,6 +12,8 @@ const app = express()
 app.disable('x-powered-by')
 app.use(express.static(path.join(root, 'public')))
 app.use(express.json())
+app.use(criarSessao())
+app.use(autenticacaoRoutes)
 app.use(inicioRoutes)
 app.use(clientesRoutes)
 
