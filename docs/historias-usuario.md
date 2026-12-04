@@ -52,7 +52,8 @@ Como cliente, quero editar meu pedido para corrigir o automóvel ou o período s
 **Critérios de aceitação:**
 
 - Somente o cliente solicitante pode editar o pedido.
-- A edição não permite trocar o solicitante nem aprovar um pedido cancelado.
+- Somente pedidos pendentes podem ser editados; o solicitante permanece o mesmo.
+- Pedidos cancelados não podem ser editados nem retornar à análise por uma alteração do cliente.
 
 ## HU07 — Cancelamento de pedido
 
@@ -83,12 +84,13 @@ Como agente, quero cadastrar, consultar, editar e excluir automóveis para mante
 
 ## HU10 — Gestão de agentes
 
-Como agente, quero cadastrar, consultar, editar e excluir os dados das instituições para identificar as empresas e os bancos envolvidos nos pedidos.
+Como agente, quero cadastrar, consultar, editar e excluir os dados da instituição que represento para identificar a empresa ou o banco responsável pelas minhas operações.
 
 **Critérios de aceitação:**
 
 - O cadastro contém nome, CNPJ, endereço e tipo.
 - O tipo deve ser empresa ou banco.
+- O cadastro fica vinculado à conta do agente, que mantém apenas os dados da própria instituição.
 
 ## HU11 — Consulta de pedidos pendentes
 
@@ -108,6 +110,8 @@ Como agente, quero aprovar ou reprovar um pedido e registrar uma justificativa p
 - Somente agentes podem avaliar pedidos; pedidos cancelados não podem ser aprovados.
 - A avaliação registra agente responsável, data, parecer e justificativa.
 - O status do pedido é atualizado conforme o parecer.
+- Somente pedidos pendentes podem ser avaliados; a identificação do agente e a data são definidas pelo servidor.
+- O cliente consulta o parecer e a justificativa nos detalhes do próprio pedido.
 
 ## HU13 — Contrato de crédito
 
@@ -118,3 +122,17 @@ Como agente de banco, quero cadastrar, consultar, editar e excluir um contrato d
 - O contrato é opcional e fica associado a um pedido e ao banco responsável.
 - O contrato contém valor financiado, prazo e situação do crédito.
 - A concessão do crédito é permitida somente a agentes do tipo banco.
+- O banco mantém apenas seus próprios contratos; o cliente consulta o crédito ligado ao próprio pedido.
+- O valor financiado é positivo, o prazo é definido em meses inteiros e a situação pode ser Ativo, Quitado ou Cancelado.
+
+## HU14 — Execução do contrato
+
+Como agente responsável pela avaliação, quero confirmar a execução de um pedido aprovado para registrar o início do contrato de aluguel.
+
+**Critérios de aceitação:**
+
+- Somente o agente que registrou a avaliação pode confirmar a execução.
+- O pedido precisa estar aprovado e passa para Contrato em execução.
+- Pedidos pendentes, reprovados ou cancelados não podem entrar em execução.
+- A confirmação não apaga a avaliação e não exige contrato de crédito.
+- O cliente acompanha o novo status nos próprios pedidos.

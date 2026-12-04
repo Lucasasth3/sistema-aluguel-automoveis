@@ -26,11 +26,19 @@ docs/
 
 - [Histórias de usuário](docs/historias-usuario.md)
 
-## Diagramas — Sprint 1
+## Modelos UML por sprint
 
-- [Casos de uso](docs/uml/sprint-1/casos-de-uso.png)
-- [Classes](docs/uml/sprint-1/classes.png)
-- [Pacotes](docs/uml/sprint-1/pacotes.png)
+| Sprint | Casos de uso | Classes | Pacotes | Componentes |
+| --- | --- | --- | --- | --- |
+| 1 — Planejamento inicial | [Imagem](docs/uml/sprint-1/casos-de-uso.png) | [Imagem](docs/uml/sprint-1/classes.png) | [Imagem](docs/uml/sprint-1/pacotes.png) | Não solicitado nesta sprint |
+| 2 — Primeiro incremento | [Imagem](docs/uml/sprint-2/casos-de-uso.png) | [Imagem](docs/uml/sprint-2/classes.png) | [Imagem](docs/uml/sprint-2/pacotes.png) | [Imagem](docs/uml/sprint-2/componentes.png) |
+| 3 — Sistema consolidado | [Imagem](docs/uml/sprint-3/casos-de-uso.png) | [Imagem](docs/uml/sprint-3/classes.png) | [Imagem](docs/uml/sprint-3/pacotes.png) | [Imagem](docs/uml/sprint-3/componentes.png) |
+
+As imagens da Sprint 1 foram preservadas como planejamento inicial. As versões da Sprint 2 foram reconstruídas a partir do código do commit `6658fce`, que conclui o CRUD de clientes antes da autenticação. A Sprint 3 representa a implementação consolidada até o commit `7e930bc`, com crédito, avaliação financeira e execução.
+
+Na versão final, os nomes dos atributos correspondem aos schemas do Mongoose. Empregadores e rendimentos são incorporados ao cliente; a avaliação é incorporada ao pedido. O proprietário do automóvel usa uma referência para cliente ou agente. O contrato de crédito referencia o pedido e um agente do tipo banco.
+
+Os diagramas de componentes mostram a comunicação HTTP/JSON, o controle de acesso, os controllers, os modelos e o MongoDB. O histórico de commits e as pastas de cada sprint permitem comparar o primeiro incremento com a solução consolidada.
 
 ## Executar localmente
 
