@@ -1,32 +1,118 @@
 # Sistema Web de Aluguel de Automóveis
 
-Projeto acadêmico de gestão de pedidos de aluguel de automóveis.
+Aplicação acadêmica para cadastrar clientes e automóveis, solicitar aluguéis e acompanhar a análise financeira dos pedidos. Desenvolvida para o Trabalho Prático 2 — Aplicação Final, com Node.js, arquitetura MVC e MongoDB.
 
-## Estado atual
+## Status do Projeto
 
-Servidor Express com HTML, CSS e JavaScript, conexão com MongoDB e cadastro, consulta, edição e exclusão de clientes com até três vínculos empregatícios. Cadastro de usuários, login, logout, restrições por perfil e cadastro completo de agentes e automóveis, pedidos de aluguel por clientes e avaliação financeira por agentes implementados.
+Versão `0.1.0`. O protótipo implementa cadastro e autenticação, os cadastros de clientes, agentes e automóveis, pedidos de aluguel, avaliação financeira, confirmação de execução e contratos de crédito opcionais.
 
-## Estrutura
+A execução documentada é local. As limitações estão descritas em [Testes e limitações](#testes).
 
-```text
-src/
-  config/
-  controllers/
-  models/
-  routes/
-  views/
-public/
-  css/
-  js/
-docs/
-  uml/
-```
+## Índice
 
-## Documentação
+- [Links Úteis](#links)
+- [Sobre o Projeto](#sobre)
+- [Funcionalidades Principais](#funcionalidades)
+- [Tecnologias Utilizadas](#tecnologias)
+- [Arquitetura e modelos UML](#arquitetura)
+- [Instalação e Execução](#instalacao)
+- [Deploy](#deploy)
+- [Estrutura de Pastas](#estrutura)
+- [Demonstração e dados de exemplo](#demonstracao)
+- [Testes e limitações](#testes)
+- [Documentações utilizadas](#documentacoes)
+- [Autores](#autores)
+- [Contribuição](#contribuicao)
+- [Agradecimentos](#agradecimentos)
+- [Licença](#licenca)
 
+<a id="links"></a>
+## Links Úteis
+
+- [Repositório no GitHub](https://github.com/Lucasasth3/sistema-aluguel-automoveis)
 - [Histórias de usuário](docs/historias-usuario.md)
+- [Diagrama de classes final](docs/uml/sprint-3/classes.png)
+- Aplicação local: <http://localhost:3000>, após iniciar o servidor.
 
-## Modelos UML por sprint
+<a id="sobre"></a>
+## Sobre o Projeto
+
+O sistema reúne o fluxo de um pedido de aluguel: o cliente informa seus dados e escolhe um automóvel e um período; um agente consulta seus rendimentos, registra um parecer e acompanha o pedido. Quando aprovado, o agente responsável pode confirmar a execução do contrato. Um banco pode conceder crédito vinculado ao pedido, sem que o financiamento seja obrigatório para o aluguel.
+
+O projeto foi organizado em três sprints, começando pela modelagem UML e pelo CRUD de clientes. Os demais cadastros e fluxos foram acrescentados à mesma estrutura MVC. A aplicação usa páginas HTML com JavaScript no navegador e persistência no MongoDB.
+
+<a id="funcionalidades"></a>
+## Funcionalidades Principais
+
+| Área | Operações e acesso |
+| --- | --- |
+| Usuários | Criar conta, entrar e sair. Cada conta possui perfil cliente ou agente. |
+| Clientes | Cadastrar, consultar, editar e excluir dados pessoais e até três vínculos empregatícios. Clientes acessam o próprio cadastro; agentes gerenciam os cadastros. |
+| Agentes | Cadastrar, consultar, editar e excluir a própria instituição, identificada como empresa ou banco, com nome, CNPJ e endereço. |
+| Automóveis | Consulta para usuários autenticados; cadastro, edição e exclusão por agentes. Marca, modelo, ano, placa, matrícula e proprietário identificado. |
+| Pedidos | Cliente cria, consulta, edita enquanto pendente e cancela seus próprios pedidos. O servidor define o solicitante, a data de criação e o status inicial. |
+| Avaliação financeira | Agente consulta pedidos pendentes, registra aprovação ou reprovação com justificativa e acompanha as próprias avaliações. |
+| Execução | O agente responsável confirma a execução de um pedido aprovado, preservando a avaliação. |
+| Crédito | Banco cadastra, consulta, edita e exclui seus contratos. O cliente visualiza o financiamento nos detalhes do próprio pedido. |
+
+### Status dos pedidos
+
+| Status | Significado |
+| --- | --- |
+| Pendente | Pedido criado e aguardando análise financeira. Corresponde ao estado “Em análise” sugerido no enunciado. |
+| Aprovado | Pedido aprovado financeiramente pelo agente. |
+| Reprovado | Pedido recusado na análise financeira. |
+| Cancelado | Pedido cancelado pelo cliente. |
+| Contrato em execução | Pedido aprovado cuja execução foi confirmada pelo agente responsável. |
+
+### Regras de negócio
+
+- As operações do sistema exigem autenticação, exceto o cadastro da conta e o login.
+- O cliente pode consultar, editar e cancelar apenas seus próprios pedidos. A edição do automóvel ou período é permitida somente enquanto o pedido está pendente.
+- Um cliente possui no máximo três vínculos, cada um com empregador e rendimento não negativo.
+- O fim do aluguel deve ser igual ou posterior ao início.
+- Apenas agentes avaliam pedidos. A análise registra instituição responsável, data, parecer e justificativa; um pedido cancelado ou já avaliado não recebe nova análise.
+- Somente o agente que aprovou o pedido pode colocá-lo em execução. Pedidos pendentes, reprovados e cancelados não podem ser executados.
+- O automóvel deve ter um proprietário existente: cliente, empresa ou banco. Placa e matrícula não podem se repetir.
+- Clientes e automóveis com pedidos vinculados não podem ser excluídos. Proprietários com veículos também não podem ser excluídos.
+- Cada pedido aprovado ou em execução pode ter um contrato de crédito opcional, concedido por um banco. O banco mantém apenas seus próprios contratos.
+- O crédito registra valor financiado positivo, prazo em meses inteiros e situação Ativo, Quitado ou Cancelado. Na edição, o pedido e o banco não são alterados.
+- Cancelar o pedido não altera automaticamente a situação financeira do crédito. Excluir o crédito mantém o pedido e seu status.
+- Uma instituição com avaliações ou créditos vinculados não pode ser excluída; um banco com créditos não pode mudar seu tipo para empresa.
+
+<a id="tecnologias"></a>
+## Tecnologias Utilizadas
+
+| Camada | Tecnologia | Uso |
+| --- | --- | --- |
+| Interface | HTML, CSS e JavaScript | Páginas, estilos, formulários e consultas com `fetch`. |
+| Servidor | Node.js 24.x | Execução do JavaScript no servidor; versão utilizada: 24.15.0. |
+| HTTP | Express `^5.3.0` | Rotas, páginas estáticas, recebimento de JSON e respostas HTTP. |
+| Persistência | MongoDB e Mongoose `^9.13.1` | Banco de documentos, schemas, validações e referências. |
+| Sessões | express-session `^1.19.0` e connect-mongo `^6.0.0` | Autenticação por sessão persistida no MongoDB. |
+| Configuração | dotenv `^18.0.10` | Leitura das variáveis do arquivo `.env`. |
+| Senhas | `node:crypto` | Hash scrypt com salt aleatório. |
+| Versionamento | Git e GitHub | Histórico do código e evolução dos modelos. |
+
+As faixas de dependências estão em `package.json`; as versões resolvidas estão em `package-lock.json`. O comando `npm ci` instala as versões do lockfile. A interface não utiliza EJS nem um framework de front-end.
+
+<a id="arquitetura"></a>
+## Arquitetura
+
+A aplicação segue MVC:
+
+- **Models:** schemas e validações do Mongoose para usuários, clientes, agentes, automóveis, pedidos e contratos de crédito.
+- **Views:** páginas HTML em `src/views`, com estilos e scripts em `public`.
+- **Controllers:** recebem as requisições, verificam regras de negócio, consultam os modelos e retornam as respostas.
+- **Routes:** associam os endereços aos controllers e aos middlewares de autenticação e perfil.
+
+O Express entrega a página HTML. O JavaScript do navegador envia e consulta dados em JSON por `fetch`; o controller verifica o acesso e os dados antes de chamar o modelo. O resultado retorna à interface, que atualiza as informações ou apresenta a mensagem de erro.
+
+Os vínculos empregatícios ficam incorporados ao cliente, e a avaliação financeira fica incorporada ao pedido. Usuário, proprietário, cliente solicitante, automóvel e banco são associados por referências. Isso permite consultar os relacionamentos sem repetir os cadastros em cada documento.
+
+As senhas são armazenadas como hashes scrypt com salt aleatório. As sessões ficam no MongoDB por até oito horas. O cookie é HttpOnly e SameSite Strict; com `NODE_ENV=production`, também exige HTTPS. As permissões são verificadas no servidor, além da apresentação das opções na interface.
+
+### Modelos UML por sprint
 
 | Sprint | Casos de uso | Classes | Pacotes | Componentes |
 | --- | --- | --- | --- | --- |
@@ -40,109 +126,195 @@ Na versão final, os nomes dos atributos correspondem aos schemas do Mongoose. E
 
 Os diagramas de componentes mostram a comunicação HTTP/JSON, o controle de acesso, os controllers, os modelos e o MongoDB. O histórico de commits e as pastas de cada sprint permitem comparar o primeiro incremento com a solução consolidada.
 
-## Executar localmente
+<a id="instalacao"></a>
+## Instalação e Execução
 
-Copie `.env.example` para `.env` e preencha `MONGODB_URI` com a URI do MongoDB Atlas, incluindo o nome do banco. O arquivo `.env` não deve ser versionado.
+### Pré-requisitos
 
-Instale as dependências e inicie o servidor:
+- Node.js 24.x e npm.
+- Git, para clonar o repositório.
+- MongoDB disponível e uma URI de conexão válida. O projeto utiliza MongoDB Atlas no desenvolvimento.
+
+### Instalação das dependências
 
 ```bash
+git clone https://github.com/Lucasasth3/sistema-aluguel-automoveis.git
+cd sistema-aluguel-automoveis
 npm ci
-npm run dev
 ```
 
-Acesse http://localhost:3000. Para executar sem reinício automático, use `npm start`.
+Se o projeto já estiver baixado, abra o terminal na pasta que contém `package.json` e execute apenas `npm ci`.
 
-O servidor só começa a receber requisições depois de conectar ao banco. Se a conexão falhar, confira a URI, o usuário do banco e o acesso de rede no Atlas.
+### Variáveis de ambiente
 
-## Organização MVC
+Crie `.env` na raiz a partir de `.env.example`. No PowerShell, para uma instalação nova:
 
-- `src/models`: dados e validações do Mongoose.
-- `src/controllers`: tratamento das requisições.
-- `src/views`: páginas HTML.
-- `src/routes`: endereços da aplicação.
-- `public/css` e `public/js`: estilos e JavaScript do navegador.
+```powershell
+Copy-Item .env.example .env
+```
 
-O Express entrega as páginas HTML. O formulário usa `fetch` para enviar JSON ao controller, que valida e grava o cliente no MongoDB.
+Se `.env` já existir, mantenha as configurações existentes e confira os campos, sem sobrescrever o arquivo.
 
-## Cadastro de clientes
+| Variável | Configuração |
+| --- | --- |
+| `PORT` | Porta HTTP. Use `3000`; o servidor aceita inteiros de 1024 a 65535. |
+| `MONGODB_URI` | URI do MongoDB com usuário, senha e nome do banco. |
+| `SESSION_SECRET` | Valor aleatório com pelo menos 32 caracteres para assinar a sessão. |
 
-Acesse http://localhost:3000/clientes/novo para cadastrar um cliente.
+Exemplo de formato da URI, com valores ilustrativos que devem ser substituídos:
 
-## Consulta de clientes
+```text
+mongodb+srv://USUARIO:SENHA@HOST/sistema_aluguel_automoveis?retryWrites=true&w=majority
+```
 
-Acesse http://localhost:3000/clientes para ver a lista em ordem alfabética. O link **Ver dados** abre os dados pessoais e os vínculos empregatícios do cliente, com os rendimentos em reais.
+No Atlas, configure um usuário de banco com acesso ao banco escolhido e libere o IP da máquina na lista de acesso de rede. Caracteres especiais na senha precisam estar codificados para uso na URI.
 
-As páginas HTML usam `GET /api/clientes` para a lista e `GET /api/clientes/:id` para os detalhes. Um identificador inválido recebe HTTP 400; um cliente inexistente recebe HTTP 404. A lista exibe uma mensagem quando não há cadastros.
-
-As rotas de clientes exigem autenticação. Clientes acessam somente o próprio cadastro; agentes podem gerenciar todos os clientes.
-
-## Edição de clientes
-
-Abra os dados de um cliente e clique em **Editar cliente**. O formulário carrega as informações existentes e envia as alterações por `PUT /api/clientes/:id`. É possível alterar os dados pessoais e incluir, modificar ou remover vínculos, respeitando o máximo de três.
-
-As mesmas validações do cadastro são aplicadas antes da gravação. Em caso de erro, o formulário mantém os dados preenchidos e o registro no banco permanece inalterado.
-
-## Exclusão de clientes
-
-Nos dados do cliente, clique em **Excluir cliente** e confirme a exclusão. Ao cancelar a confirmação, o registro é preservado. Após excluir, o sistema retorna à lista. A operação usa `DELETE /api/clientes/:id` e remove definitivamente o cadastro do MongoDB.
-
-## Usuários e acesso
-
-Em `/cadastro`, informe nome, e-mail, senha de 8 a 128 caracteres e perfil cliente ou agente. Depois, entre em `/entrar`. Nesta aplicação acadêmica, o perfil é escolhido no cadastro, sem painel administrativo. A empresa ou banco representado é identificado em **Dados do agente**.
-
-Ao entrar como cliente, preencha seus dados em **Cadastrar cliente**. Cada conta de cliente pode ter apenas um cadastro pessoal. Os cadastros anteriores à autenticação permanecem disponíveis para os agentes, pois ainda não estão associados a uma conta.
-
-Senhas são armazenadas com salt aleatório e hash scrypt. As sessões ficam no MongoDB, com duração de oito horas. O cookie é HttpOnly e SameSite Strict; em produção exige HTTPS. O botão **Sair** fica na página inicial.
-
-Defina `SESSION_SECRET` no `.env` com um valor aleatório de pelo menos 32 caracteres. Para gerar um valor, execute:
+Para gerar o valor de `SESSION_SECRET`:
 
 ```bash
 node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"
 ```
 
-Tecnologias: Node.js, Express, HTML, CSS, JavaScript, Mongoose, MongoDB, express-session e connect-mongo. As funções de hash usam o módulo nativo `node:crypto`.
+Copie o resultado para `SESSION_SECRET` no `.env`. O arquivo `.env` e a pasta `node_modules` são ignorados pelo Git; somente `.env.example`, sem credenciais, é versionado.
 
-## Agentes
+### Inicialização do banco
 
-Entre com perfil **agente** e abra **Dados do agente** na página inicial, ou acesse `/agentes`. Informe nome, CNPJ, endereço e tipo **empresa** ou **banco**. O CNPJ aceita pontuação e é armazenado com 14 dígitos; não há consulta externa nem validação dos dígitos verificadores.
+Não há migrações SQL nem importação obrigatória. O MongoDB cria as coleções conforme os dados são gravados. Depois de conectar o servidor, use o roteiro de [dados de exemplo](#demonstracao) para preencher o banco pelas telas.
 
-O cadastro da instituição fica associado à conta conectada. É possível consultar, editar e excluir os próprios dados; clientes não têm acesso a essas operações. Excluir a instituição mantém a conta de usuário. A identificação como banco será usada na concessão de crédito.
+### Executar a aplicação
 
-## Automóveis
+Durante o desenvolvimento, com reinício automático:
 
-Acesse `/automoveis` para consultar os veículos. Agentes também podem cadastrar, editar e excluir automóveis. O cadastro contém marca, modelo, ano, placa, matrícula ou identificador e proprietário atual. Placa e identificador não podem ser repetidos; a placa é armazenada em maiúsculas, sem espaços ou hífen.
+```bash
+npm run dev
+```
 
-O proprietário deve existir no cadastro de clientes ou de agentes. A referência identifica o cliente, a empresa ou o banco pelo nome, sem copiar os dados pessoais para o automóvel. Para excluir um proprietário que possui veículos, primeiro transfira a propriedade ou exclua os automóveis vinculados.
+Para iniciar sem observar alterações nos arquivos:
 
-## Pedidos de aluguel
+```bash
+npm start
+```
 
-Entre como cliente, complete seus dados pessoais e acesse **Meus pedidos** na página inicial, ou `/pedidos`. Para solicitar um aluguel, escolha um automóvel e informe início e fim do período. O fim pode ser igual ou posterior ao início. A data de criação e o cliente solicitante são definidos pelo servidor.
+Execute um dos comandos por vez. Acesse <http://localhost:3000> e mantenha o terminal aberto. Use `Ctrl+C` para encerrar. Se alterar `PORT`, ajuste também a porta no navegador.
 
-O status inicial **Pendente** significa aguardando análise. O cliente pode consultar apenas seus próprios pedidos, editar o automóvel ou período enquanto o pedido estiver pendente e cancelar uma solicitação. Um pedido cancelado permanece na consulta, não pode ser editado nem retornar à análise por uma alteração do cliente. Datas e status aparecem na lista e nos detalhes.
+O servidor conecta ao MongoDB antes de receber requisições. Em caso de falha, confira a URI, o usuário e a lista de acesso de rede no Atlas. Se a porta estiver ocupada, encerre a outra instância ou escolha outra porta no `.env`.
 
-Clientes e automóveis com pedidos associados não podem ser excluídos, para preservar as referências. Contratos de crédito opcionais são gerenciados por bancos.
+<a id="deploy"></a>
+## Deploy
 
-## Avaliação financeira
+O projeto está preparado para execução local, com o servidor vinculado a `127.0.0.1`. Não há endereço público de hospedagem configurado. Uma publicação em nuvem exige adequar o endereço de escuta, as variáveis de ambiente e o uso de HTTPS para os cookies de produção.
 
-Entre como agente, complete **Dados do agente** e abra **Avaliar pedidos**, ou `/avaliacoes`. A lista começa pelos pedidos pendentes. Em **Minhas avaliações**, o agente acompanha os pedidos que analisou e seus status. Em **Analisar pedido**, consulte os dados do cliente, seus empregadores e rendimentos, o automóvel e o período solicitado. Selecione **Aprovado** ou **Reprovado** e informe a justificativa.
+<a id="estrutura"></a>
+## Estrutura de Pastas
 
-O servidor registra a instituição responsável, a data da análise e o parecer, atualizando o status do pedido na mesma operação. A decisão é feita pelo agente; não há aprovação automática por faixa de renda. Pedidos cancelados ou já avaliados não podem receber outra avaliação.
+```text
+sistema-aluguel-automoveis/
+|-- docs/
+|   |-- historias-usuario.md
+|   +-- uml/
+|       |-- sprint-1/
+|       |-- sprint-2/
+|       +-- sprint-3/
+|-- public/
+|   |-- css/style.css
+|   +-- js/
+|-- src/
+|   |-- config/
+|   |-- controllers/
+|   |-- middlewares/
+|   |-- models/
+|   |-- routes/
+|   |-- views/
+|   |-- app.js
+|   +-- server.js
+|-- .env.example
+|-- .gitignore
+|-- package-lock.json
+|-- package.json
++-- README.md
+```
 
-O cliente acompanha o parecer e a justificativa nos detalhes do próprio pedido. O agente responsável pode reabrir a avaliação em **Minhas avaliações**. O cadastro de um agente com avaliações registradas não pode ser excluído, preservando a identificação do responsável.
+<a id="demonstracao"></a>
+## Demonstração
 
-## Execução do contrato
+### Dados de exemplo
 
-Em **Avaliar pedidos**, selecione **Minhas avaliações**, abra um pedido aprovado e clique em **Confirmar execução do contrato**. Somente o agente responsável pela avaliação pode confirmar. A operação mantém o parecer, a justificativa e o responsável, mudando o status de **Aprovado** para **Contrato em execução**.
+Os dados abaixo são fictícios e devem ser cadastrados pelas telas. Não existem contas de demonstração criadas automaticamente. Utilize um banco separado se quiser manter os exemplos isolados de outros cadastros.
 
-Pedidos pendentes, reprovados ou cancelados não podem entrar em execução. Repetir a confirmação também é bloqueado. O cliente vê o novo status nos detalhes e na lista dos próprios pedidos. O contrato de crédito é opcional e não é exigido para confirmar a execução.
+Em `/cadastro`, crie as três contas. Para demonstração local, pode usar a senha `Aluguel123!` nas três; não reutilize uma senha pessoal.
 
-## Contratos de crédito
+| Nome da conta | E-mail | Perfil |
+| --- | --- | --- |
+| Cliente Exemplo | cliente@exemplo.com | Cliente |
+| Agente Empresa | empresa@exemplo.com | Agente |
+| Agente Banco | banco@exemplo.com | Agente |
 
-Entre com um agente cadastrado como **banco** e abra **Contratos de crédito** na página inicial, ou `/creditos`. O banco pode cadastrar, consultar, editar e excluir seus contratos. Empresas e clientes não podem conceder crédito. O cliente consulta o financiamento nos detalhes do próprio pedido.
+Entre em `/entrar`. Para trocar de conta, volte à página inicial, clique em **Sair** e entre com a outra conta.
 
-Cada contrato está associado a um pedido aprovado ou em execução e ao banco conectado. O banco é definido pelo servidor. Cada pedido pode ter um contrato de crédito; o financiamento é opcional e não é necessário para colocar o aluguel em execução. Na edição, o pedido e o banco permanecem os mesmos.
+1. **Dados do cliente:** entre com `cliente@exemplo.com`, abra **Cadastrar cliente** e preencha nome Cliente Exemplo, CPF `00000000000`, RG `RG-TESTE`, endereço Rua Exemplo, 10 e profissão Analista. Adicione o empregador Empresa Exemplo com rendimento `2500`. O cadastro pessoal deve ser feito com a conta do cliente para ficar associado a ela.
+2. **Empresa:** entre com `empresa@exemplo.com`, abra **Dados do agente** e cadastre Empresa Exemplo, CNPJ `00.000.000/0001-00`, endereço Rua Exemplo, 20 e tipo **empresa**.
+3. **Automóvel:** ainda como empresa, abra **Consultar automóveis**, cadastre um Fiat Argo, ano `2024`, placa `ABC1D23`, matrícula `CAR-001` e selecione Empresa Exemplo como proprietário.
+4. **Banco:** entre com `banco@exemplo.com`, abra **Dados do agente** e cadastre Banco Exemplo, CNPJ `00.000.000/0002-00`, endereço Rua Exemplo, 30 e tipo **banco**.
+5. **Pedido:** entre como cliente, abra **Consultar meus pedidos** e crie um pedido para o automóvel cadastrado, de `10/12/2026` a `12/12/2026`. Abra os detalhes para consultar o status **Pendente**.
+6. **Avaliação:** entre como empresa, abra **Avaliar pedidos**, escolha o pedido, selecione **Aprovado** e informe a justificativa “Dados de renda e período conferidos.” O servidor registra a data e a instituição responsável.
+7. **Crédito opcional:** entre como banco, abra **Contratos de crédito** e cadastre um contrato para esse pedido, com valor `1250.50`, prazo `12` meses e situação **Ativo**.
+8. **Execução:** entre como empresa, abra **Avaliar pedidos**, selecione **Minhas avaliações**, abra o pedido aprovado e clique em **Confirmar execução do contrato**.
+9. **Acompanhamento:** entre como cliente e consulte o pedido. Confira o status **Contrato em execução**, o parecer, a justificativa e os dados do financiamento.
 
-Os dados do crédito são **valor financiado positivo**, **prazo em meses inteiros** e situação **Ativo**, **Quitado** ou **Cancelado**. A situação financeira é mantida pelo banco: cancelar o pedido de aluguel não altera automaticamente o contrato de crédito. Excluir o crédito não apaga nem muda o status do pedido.
+Os documentos fictícios acima servem apenas para demonstração: a aplicação não valida os dígitos verificadores do CPF e do CNPJ. Caso placa ou matrícula já existam, use outro identificador para o automóvel de exemplo.
 
-Um banco com contratos associados não pode ser excluído nem transformado em empresa. A implementação registra os dados do financiamento, sem processamento de pagamentos ou cálculo de juros.
+### Outros fluxos para demonstrar
+
+- Crie outro pedido e altere seu período enquanto ele estiver pendente.
+- Cancele esse pedido e confira que ele não aparece entre os pedidos pendentes de avaliação.
+- Crie um terceiro pedido e registre uma reprovação com justificativa, consultando o resultado como cliente.
+- Cadastre uma segunda conta de cliente e confira que seus pedidos não incluem os da primeira conta.
+- Edite dados de um cadastro e consulte novamente para conferir a persistência.
+- Para demonstrar exclusão, use cadastros sem relacionamentos: um automóvel sem pedidos, por exemplo. A exclusão de um registro vinculado é bloqueada para preservar as referências.
+
+<a id="testes"></a>
+## Testes e limitações
+
+Durante o desenvolvimento foram executadas verificações HTTP e de persistência em banco isolado para os cadastros, permissões, pedidos, avaliação, execução e crédito. Os scripts de interface também foram verificados com simulação do DOM. Esses scripts de verificação não fazem parte do repositório; não há comando `npm test` configurado nem relatório de cobertura.
+
+O roteiro da seção Demonstração permite repetir os fluxos manualmente. A revisão visual final em navegador real e em diferentes tamanhos de tela ainda deve ser realizada antes da entrega.
+
+Limitações conhecidas:
+
+- O perfil é escolhido pelo usuário no cadastro, sem aprovação administrativa, por se tratar de um protótipo acadêmico.
+- Não há validação de dígitos verificadores do CPF e CNPJ nem consulta externa desses documentos.
+- Não há bloqueio de períodos de aluguel sobrepostos para o mesmo automóvel.
+- A avaliação financeira é manual, sem cálculo automático de limite por renda.
+- O crédito registra valor, prazo e situação; não processa pagamentos nem calcula juros.
+- Cadastros de clientes sem conta associada, feitos por agentes ou anteriores à autenticação, permanecem acessíveis aos agentes. Criar uma conta não associa esses registros automaticamente.
+
+<a id="documentacoes"></a>
+## Documentações utilizadas
+
+- [Node.js](https://nodejs.org/docs/latest-v24.x/api/)
+- [Express](https://expressjs.com/)
+- [MongoDB Atlas](https://www.mongodb.com/docs/atlas/)
+- [Mongoose](https://mongoosejs.com/docs/guide.html)
+- [express-session](https://github.com/expressjs/session)
+- [connect-mongo](https://github.com/jdesboeufs/connect-mongo)
+- [Fetch API — MDN](https://developer.mozilla.org/pt-BR/docs/Web/API/Fetch_API)
+
+<a id="autores"></a>
+## Autores
+
+[Lucas Asth](https://github.com/Lucasasth3) — desenvolvimento e documentação do projeto.
+
+<a id="contribuicao"></a>
+## Contribuição
+
+Projeto acadêmico individual. Sugestões e problemas podem ser registrados nas issues do repositório. As alterações de regras de negócio devem ser acompanhadas da atualização dos modelos UML e da documentação correspondente.
+
+<a id="agradecimentos"></a>
+## Agradecimentos
+
+Ao professor João Paulo Aramuni pelo enunciado e pelo [template de README](https://github.com/joaopauloaramuni/desenvolvimento-e-integracao-de-aplicacoes-web/blob/main/TEMPLATES/template_README.md), adaptado às tecnologias e funcionalidades desta aplicação.
+
+<a id="licenca"></a>
+## Licença
+
+O repositório não possui um arquivo de licença definido.
