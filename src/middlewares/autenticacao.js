@@ -8,3 +8,13 @@ export function exigirAcesso(req, res, next) {
 
   res.redirect('/entrar')
 }
+
+export function exigirAgente(req, res, next) {
+  if (req.session.usuario.perfil === 'agente') return next()
+
+  if (req.path.startsWith('/api/')) {
+    return res.status(403).json({ erros: ['Esta operação é permitida somente para agentes.'] })
+  }
+
+  res.status(403).send('Esta página é permitida somente para agentes.')
+}

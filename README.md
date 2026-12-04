@@ -4,7 +4,7 @@ Projeto acadêmico de gestão de pedidos de aluguel de automóveis.
 
 ## Estado atual
 
-Servidor Express com HTML, CSS e JavaScript, conexão com MongoDB e cadastro, consulta, edição e exclusão de clientes com até três vínculos empregatícios. Cadastro de usuários, login, logout e restrições por perfil implementados.
+Servidor Express com HTML, CSS e JavaScript, conexão com MongoDB e cadastro, consulta, edição e exclusão de clientes com até três vínculos empregatícios. Cadastro de usuários, login, logout, restrições por perfil e cadastro completo de agentes implementados.
 
 ## Estrutura
 
@@ -81,7 +81,7 @@ Nos dados do cliente, clique em **Excluir cliente** e confirme a exclusão. Ao c
 
 ## Usuários e acesso
 
-Em `/cadastro`, informe nome, e-mail, senha de 8 a 128 caracteres e perfil cliente ou agente. Depois, entre em `/entrar`. Nesta aplicação acadêmica, o perfil é escolhido no cadastro, sem painel administrativo. A identificação da empresa ou banco do agente será acrescentada no cadastro de agentes.
+Em `/cadastro`, informe nome, e-mail, senha de 8 a 128 caracteres e perfil cliente ou agente. Depois, entre em `/entrar`. Nesta aplicação acadêmica, o perfil é escolhido no cadastro, sem painel administrativo. A empresa ou banco representado é identificado em **Dados do agente**.
 
 Ao entrar como cliente, preencha seus dados em **Cadastrar cliente**. Cada conta de cliente pode ter apenas um cadastro pessoal. Os cadastros anteriores à autenticação permanecem disponíveis para os agentes, pois ainda não estão associados a uma conta.
 
@@ -94,3 +94,9 @@ node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"
 ```
 
 Tecnologias: Node.js, Express, HTML, CSS, JavaScript, Mongoose, MongoDB, express-session e connect-mongo. As funções de hash usam o módulo nativo `node:crypto`.
+
+## Agentes
+
+Entre com perfil **agente** e abra **Dados do agente** na página inicial, ou acesse `/agentes`. Informe nome, CNPJ, endereço e tipo **empresa** ou **banco**. O CNPJ aceita pontuação e é armazenado com 14 dígitos; não há consulta externa nem validação dos dígitos verificadores.
+
+O cadastro da instituição fica associado à conta conectada. É possível consultar, editar e excluir os próprios dados; clientes não têm acesso a essas operações. Excluir a instituição mantém a conta de usuário. A identificação como banco será usada na concessão de crédito.

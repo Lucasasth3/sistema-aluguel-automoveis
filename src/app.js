@@ -3,6 +3,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import inicioRoutes from './routes/inicio.js'
 import clientesRoutes from './routes/clientes.js'
+import agentesRoutes from './routes/agentes.js'
 import autenticacaoRoutes from './routes/autenticacao.js'
 import { criarSessao } from './config/sessao.js'
 
@@ -15,6 +16,7 @@ app.use(express.json())
 app.use(criarSessao())
 app.use(autenticacaoRoutes)
 app.use(inicioRoutes)
+app.use(agentesRoutes)
 app.use(clientesRoutes)
 
 app.use((_req, res) => {

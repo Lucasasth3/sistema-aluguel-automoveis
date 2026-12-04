@@ -27,6 +27,8 @@ async function carregarSessao() {
       }
     })
 
+    document.querySelector('#area-agente').hidden = usuario.perfil !== 'agente'
+
     if (usuario.perfil === 'cliente') {
       document.querySelector('#aviso-titulo').textContent = 'Meus dados'
       document.querySelector('#descricao-clientes').textContent = 'Cadastre ou atualize os dados usados nos seus pedidos de aluguel.'
