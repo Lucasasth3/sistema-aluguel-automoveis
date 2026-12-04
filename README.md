@@ -1,14 +1,17 @@
-# Sistema Web de Aluguel de Automóveis
+# 🏷️ Sistema Web de Aluguel de Automóveis 🚗
+
+> [!NOTE]
+> Protótipo acadêmico para organizar clientes, automóveis, pedidos de aluguel e análise financeira em um único fluxo web.
 
 Aplicação acadêmica para cadastrar clientes e automóveis, solicitar aluguéis e acompanhar a análise financeira dos pedidos. Desenvolvida para o Trabalho Prático 2 — Aplicação Final, com Node.js, arquitetura MVC e MongoDB.
 
-## Status do Projeto
+## 🚧 Status do Projeto
 
 Versão `0.1.0`. O protótipo implementa cadastro e autenticação, os cadastros de clientes, agentes e automóveis, pedidos de aluguel, avaliação financeira, confirmação de execução e contratos de crédito opcionais.
 
 A execução documentada é local. As limitações estão descritas em [Testes e limitações](#testes).
 
-## Índice
+## 📚 Índice
 
 - [Links Úteis](#links)
 - [Sobre o Projeto](#sobre)
@@ -27,7 +30,7 @@ A execução documentada é local. As limitações estão descritas em [Testes e
 - [Licença](#licenca)
 
 <a id="links"></a>
-## Links Úteis
+## 🔗 Links Úteis
 
 - [Repositório no GitHub](https://github.com/Lucasasth3/sistema-aluguel-automoveis)
 - [Histórias de usuário](docs/historias-usuario.md)
@@ -35,14 +38,14 @@ A execução documentada é local. As limitações estão descritas em [Testes e
 - Aplicação local: <http://localhost:3000>, após iniciar o servidor.
 
 <a id="sobre"></a>
-## Sobre o Projeto
+## 📝 Sobre o Projeto
 
 O sistema reúne o fluxo de um pedido de aluguel: o cliente informa seus dados e escolhe um automóvel e um período; um agente consulta seus rendimentos, registra um parecer e acompanha o pedido. Quando aprovado, o agente responsável pode confirmar a execução do contrato. Um banco pode conceder crédito vinculado ao pedido, sem que o financiamento seja obrigatório para o aluguel.
 
 O projeto foi organizado em três sprints, começando pela modelagem UML e pelo CRUD de clientes. Os demais cadastros e fluxos foram acrescentados à mesma estrutura MVC. A aplicação usa páginas HTML com JavaScript no navegador e persistência no MongoDB.
 
 <a id="funcionalidades"></a>
-## Funcionalidades Principais
+## ✨ Funcionalidades Principais
 
 | Área | Operações e acesso |
 | --- | --- |
@@ -81,23 +84,29 @@ O projeto foi organizado em três sprints, começando pela modelagem UML e pelo 
 - Uma instituição com avaliações ou créditos vinculados não pode ser excluída; um banco com créditos não pode mudar seu tipo para empresa.
 
 <a id="tecnologias"></a>
-## Tecnologias Utilizadas
+## 🛠 Tecnologias Utilizadas
+
+### 💻 Front-end
 
 | Camada | Tecnologia | Uso |
 | --- | --- | --- |
 | Interface | HTML, CSS e JavaScript | Páginas, estilos, formulários e consultas com `fetch`. |
+
+### 🖥️ Back-end
 | Servidor | Node.js 24.x | Execução do JavaScript no servidor; versão utilizada: 24.15.0. |
 | HTTP | Express `^5.3.0` | Rotas, páginas estáticas, recebimento de JSON e respostas HTTP. |
 | Persistência | MongoDB e Mongoose `^9.13.1` | Banco de documentos, schemas, validações e referências. |
 | Sessões | express-session `^1.19.0` e connect-mongo `^6.0.0` | Autenticação por sessão persistida no MongoDB. |
 | Configuração | dotenv `^18.0.10` | Leitura das variáveis do arquivo `.env`. |
 | Senhas | `node:crypto` | Hash scrypt com salt aleatório. |
+
+### ⚙️ Infraestrutura e versionamento
 | Versionamento | Git e GitHub | Histórico do código e evolução dos modelos. |
 
 As faixas de dependências estão em `package.json`; as versões resolvidas estão em `package-lock.json`. O comando `npm ci` instala as versões do lockfile. A interface não utiliza EJS nem um framework de front-end.
 
 <a id="arquitetura"></a>
-## Arquitetura
+## 🏗 Arquitetura
 
 A aplicação segue MVC:
 
@@ -127,7 +136,7 @@ Na versão final, os nomes dos atributos correspondem aos schemas do Mongoose. E
 Os diagramas de componentes mostram a comunicação HTTP/JSON, o controle de acesso, os controllers, os modelos e o MongoDB. O histórico de commits e as pastas de cada sprint permitem comparar o primeiro incremento com a solução consolidada.
 
 <a id="instalacao"></a>
-## Instalação e Execução
+## 🔧 Instalação e Execução
 
 ### Pré-requisitos
 
@@ -135,7 +144,7 @@ Os diagramas de componentes mostram a comunicação HTTP/JSON, o controle de ace
 - Git, para clonar o repositório.
 - MongoDB disponível e uma URI de conexão válida. O projeto utiliza MongoDB Atlas no desenvolvimento.
 
-### Instalação das dependências
+### 📦 Instalação das dependências
 
 ```bash
 git clone https://github.com/Lucasasth3/sistema-aluguel-automoveis.git
@@ -145,7 +154,7 @@ npm ci
 
 Se o projeto já estiver baixado, abra o terminal na pasta que contém `package.json` e execute apenas `npm ci`.
 
-### Variáveis de ambiente
+### 🔑 Variáveis de ambiente
 
 Crie `.env` na raiz a partir de `.env.example`. No PowerShell, para uma instalação nova:
 
@@ -177,11 +186,11 @@ node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"
 
 Copie o resultado para `SESSION_SECRET` no `.env`. O arquivo `.env` e a pasta `node_modules` são ignorados pelo Git; somente `.env.example`, sem credenciais, é versionado.
 
-### Inicialização do banco
+### 💾 Inicialização do banco
 
 Não há migrações SQL nem importação obrigatória. O MongoDB cria as coleções conforme os dados são gravados. Depois de conectar o servidor, use o roteiro de [dados de exemplo](#demonstracao) para preencher o banco pelas telas.
 
-### Executar a aplicação
+### ⚡ Executar a aplicação
 
 Durante o desenvolvimento, com reinício automático:
 
@@ -200,12 +209,12 @@ Execute um dos comandos por vez. Acesse <http://localhost:3000> e mantenha o ter
 O servidor conecta ao MongoDB antes de receber requisições. Em caso de falha, confira a URI, o usuário e a lista de acesso de rede no Atlas. Se a porta estiver ocupada, encerre a outra instância ou escolha outra porta no `.env`.
 
 <a id="deploy"></a>
-## Deploy
+## 🚀 Deploy
 
 O projeto está preparado para execução local, com o servidor vinculado a `127.0.0.1`. Não há endereço público de hospedagem configurado. Uma publicação em nuvem exige adequar o endereço de escuta, as variáveis de ambiente e o uso de HTTPS para os cookies de produção.
 
 <a id="estrutura"></a>
-## Estrutura de Pastas
+## 📂 Estrutura de Pastas
 
 ```text
 sistema-aluguel-automoveis/
@@ -235,7 +244,11 @@ sistema-aluguel-automoveis/
 ```
 
 <a id="demonstracao"></a>
-## Demonstração
+## 🎥 Demonstração
+
+### 🌐 Aplicação web
+
+Depois de configurar o `.env` e iniciar o servidor, acesse <http://localhost:3000>. O roteiro abaixo percorre os principais fluxos da aplicação com dados fictícios.
 
 ### Dados de exemplo
 
@@ -273,7 +286,9 @@ Os documentos fictícios acima servem apenas para demonstração: a aplicação 
 - Para demonstrar exclusão, use cadastros sem relacionamentos: um automóvel sem pedidos, por exemplo. A exclusão de um registro vinculado é bloqueada para preservar as referências.
 
 <a id="testes"></a>
-## Testes e limitações
+## 🧪 Testes
+
+### Verificações realizadas
 
 Durante o desenvolvimento foram executadas verificações HTTP e de persistência em banco isolado para os cadastros, permissões, pedidos, avaliação, execução e crédito. Os scripts de interface também foram verificados com simulação do DOM. Esses scripts de verificação não fazem parte do repositório; não há comando `npm test` configurado nem relatório de cobertura.
 
@@ -289,7 +304,7 @@ Limitações conhecidas:
 - Cadastros de clientes sem conta associada, feitos por agentes ou anteriores à autenticação, permanecem acessíveis aos agentes. Criar uma conta não associa esses registros automaticamente.
 
 <a id="documentacoes"></a>
-## Documentações utilizadas
+## 🔗 Documentações utilizadas
 
 - [Node.js](https://nodejs.org/docs/latest-v24.x/api/)
 - [Express](https://expressjs.com/)
@@ -300,21 +315,21 @@ Limitações conhecidas:
 - [Fetch API — MDN](https://developer.mozilla.org/pt-BR/docs/Web/API/Fetch_API)
 
 <a id="autores"></a>
-## Autores
+## 👥 Autores
 
 [Lucas Asth](https://github.com/Lucasasth3) — desenvolvimento e documentação do projeto.
 
 <a id="contribuicao"></a>
-## Contribuição
+## 🤝 Contribuição
 
 Projeto acadêmico individual. Sugestões e problemas podem ser registrados nas issues do repositório. As alterações de regras de negócio devem ser acompanhadas da atualização dos modelos UML e da documentação correspondente.
 
 <a id="agradecimentos"></a>
-## Agradecimentos
+## 🙏 Agradecimentos
 
 Ao professor João Paulo Aramuni pelo enunciado e pelo [template de README](https://github.com/joaopauloaramuni/desenvolvimento-e-integracao-de-aplicacoes-web/blob/main/TEMPLATES/template_README.md), adaptado às tecnologias e funcionalidades desta aplicação.
 
 <a id="licenca"></a>
-## Licença
+## 📄 Licença
 
 O repositório não possui um arquivo de licença definido.
