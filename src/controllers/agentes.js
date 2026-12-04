@@ -1,6 +1,7 @@
 import { fileURLToPath } from 'node:url'
 import Agente from '../models/agente.js'
 import Automovel from '../models/automovel.js'
+import Pedido from '../models/pedido.js'
 
 function obterDados(corpo = {}) {
   return { nome: corpo.nome, cnpj: corpo.cnpj, endereco: corpo.endereco, tipo: corpo.tipo }
@@ -62,6 +63,9 @@ export async function excluirAgente(req, res) {
     if (!agente) return res.status(404).json({ erros: ['Agente não encontrado.'] })
     if (await Automovel.exists({ proprietarioModelo: 'Agente', proprietario: agente._id })) {
       return res.status(409).json({ erros: ['Esta instituição possui automóveis. Altere o proprietário ou exclua os veículos antes de excluir o agente.'] })
+    }
+    if (await Pedido.exists({ agente: agente._id })) {
+      return res.status(409).json({ erros: ['Este agente possui avaliações registradas e não pode ser excluído.'] })
     }
     await agente.deleteOne()
     res.json({ mensagem: 'Cadastro da instituição excluído. Sua conta de acesso foi mantida.' })

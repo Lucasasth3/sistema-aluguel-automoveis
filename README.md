@@ -4,7 +4,7 @@ Projeto acadêmico de gestão de pedidos de aluguel de automóveis.
 
 ## Estado atual
 
-Servidor Express com HTML, CSS e JavaScript, conexão com MongoDB e cadastro, consulta, edição e exclusão de clientes com até três vínculos empregatícios. Cadastro de usuários, login, logout, restrições por perfil e cadastro completo de agentes e automóveis e pedidos de aluguel por clientes implementados.
+Servidor Express com HTML, CSS e JavaScript, conexão com MongoDB e cadastro, consulta, edição e exclusão de clientes com até três vínculos empregatícios. Cadastro de usuários, login, logout, restrições por perfil e cadastro completo de agentes e automóveis, pedidos de aluguel por clientes e avaliação financeira por agentes implementados.
 
 ## Estrutura
 
@@ -113,4 +113,12 @@ Entre como cliente, complete seus dados pessoais e acesse **Meus pedidos** na p�
 
 O status inicial **Pendente** significa aguardando análise. O cliente pode consultar apenas seus próprios pedidos, editar o automóvel ou período enquanto o pedido estiver pendente e cancelar uma solicitação. Um pedido cancelado permanece na consulta, não pode ser editado nem retornar à análise por uma alteração do cliente. Datas e status aparecem na lista e nos detalhes.
 
-Clientes e automóveis com pedidos associados não podem ser excluídos, para preservar as referências. Avaliação financeira por agentes, confirmação da execução e contratos de crédito ainda não foram implementados.
+Clientes e automóveis com pedidos associados não podem ser excluídos, para preservar as referências. Confirmação da execução e contratos de crédito ainda não foram implementados.
+
+## Avaliação financeira
+
+Entre como agente, complete **Dados do agente** e abra **Avaliar pedidos**, ou `/avaliacoes`. A lista exibe somente pedidos pendentes. Em **Analisar pedido**, consulte os dados do cliente, seus empregadores e rendimentos, o automóvel e o período solicitado. Selecione **Aprovado** ou **Reprovado** e informe a justificativa.
+
+O servidor registra a instituição responsável, a data da análise e o parecer, atualizando o status do pedido na mesma operação. A decisão é feita pelo agente; não há aprovação automática por faixa de renda. Pedidos cancelados ou já avaliados não podem receber outra avaliação.
+
+O cliente acompanha o parecer e a justificativa nos detalhes do próprio pedido. O agente responsável também pode reabrir a avaliação pelo endereço do pedido. O cadastro de um agente com avaliações registradas não pode ser excluído, preservando a identificação do responsável.

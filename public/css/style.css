@@ -127,7 +127,8 @@ h2 {
 }
 
 .campo input,
-.campo select {
+.campo select,
+.campo textarea {
   width: 100%;
   padding: 11px 12px;
   border: 1px solid #aebcca;

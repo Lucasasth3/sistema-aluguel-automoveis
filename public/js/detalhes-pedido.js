@@ -30,7 +30,13 @@ async function carregarPedido() {
     document.querySelector('#periodo').textContent = formatarData(pedido.inicio) + ' a ' + formatarData(pedido.fim)
     document.querySelector('#criado-em').textContent = new Date(pedido.criadoEm).toLocaleString('pt-BR')
     document.querySelector('#status').textContent = pedido.status
-    document.querySelector('#agente').textContent = pedido.agente?.nome || 'Aguardando análise'
+    document.querySelector('#agente').textContent = pedido.agente?.nome || 'Nenhum agente registrado'
+    if (pedido.avaliacao) {
+      document.querySelector('#avaliacao-data').textContent = new Date(pedido.avaliacao.data).toLocaleString('pt-BR')
+      document.querySelector('#avaliacao-parecer').textContent = pedido.avaliacao.parecer
+      document.querySelector('#avaliacao-justificativa').textContent = pedido.avaliacao.justificativa
+      document.querySelector('#avaliacao').hidden = false
+    }
     editar.href = '/pedidos/' + encodeURIComponent(id) + '/editar'
     editar.hidden = pedido.status !== 'Pendente'
     cancelar.hidden = pedido.status === 'Cancelado'
