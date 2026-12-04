@@ -30,6 +30,7 @@ async function carregarCliente() {
       vinculos.append(item)
     }
 
+    document.querySelector('#editar-cliente').href = '/clientes/' + encodeURIComponent(id) + '/editar'
     mensagem.hidden = true
     detalhes.hidden = false
   } catch {

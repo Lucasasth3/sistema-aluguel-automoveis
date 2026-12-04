@@ -30,47 +30,76 @@ export function mostrarFormulario(_req, res) {
   res.sendFile(formulario)
 }
 
-export async function cadastrarCliente(req, res) {
-  const corpo = req.body || {}
-  const dados = {
+function obterDados(corpo = {}) {
+  const vinculos = prepararVinculos(corpo.vinculosEmpregaticios)
+  if (vinculos === null) return null
+
+  return {
     nome: corpo.nome,
     cpf: corpo.cpf,
     rg: corpo.rg,
     endereco: corpo.endereco,
-    profissao: corpo.profissao
+    profissao: corpo.profissao,
+    vinculosEmpregaticios: vinculos
+  }
+}
+
+function responderErroAoSalvar(erro, res) {
+  if (erro.name === 'ValidationError') {
+    const mensagens = []
+
+    for (const erroCampo of Object.values(erro.errors)) {
+      const mensagem = erroCampo.name === 'CastError'
+        ? 'Confira o formato dos dados informados.'
+        : erroCampo.message
+
+      if (!mensagens.includes(mensagem)) mensagens.push(mensagem)
+    }
+
+    return res.status(400).json({ erros: mensagens })
   }
 
-  const vinculos = prepararVinculos(corpo.vinculosEmpregaticios)
+  res.status(500).json({ erros: ['Não foi possível salvar o cliente. Tente novamente.'] })
+}
 
-  if (vinculos === null) {
-    return res.status(400).json({
-      erros: ['Confira os vínculos empregatícios informados.']
-    })
+export async function cadastrarCliente(req, res) {
+  const dados = obterDados(req.body || {})
+
+  if (!dados) {
+    return res.status(400).json({ erros: ['Confira os vínculos empregatícios informados.'] })
   }
-
-  dados.vinculosEmpregaticios = vinculos
 
   try {
     await Cliente.create(dados)
     res.status(201).json({ mensagem: 'Cliente cadastrado com sucesso.' })
   } catch (erro) {
-    if (erro.name === 'ValidationError') {
-      const mensagens = []
+    responderErroAoSalvar(erro, res)
+  }
+}
 
-      for (const erroCampo of Object.values(erro.errors)) {
-        const mensagem = erroCampo.name === 'CastError'
-          ? 'Confira o formato dos dados informados.'
-          : erroCampo.message
+export async function atualizarCliente(req, res) {
+  if (!isObjectIdOrHexString(req.params.id)) {
+    return res.status(400).json({ erros: ['Identificador de cliente inválido.'] })
+  }
 
-        if (!mensagens.includes(mensagem)) mensagens.push(mensagem)
-      }
+  const dados = obterDados(req.body || {})
 
-      return res.status(400).json({ erros: mensagens })
+  if (!dados) {
+    return res.status(400).json({ erros: ['Confira os vínculos empregatícios informados.'] })
+  }
+
+  try {
+    const cliente = await Cliente.findById(req.params.id)
+
+    if (!cliente) {
+      return res.status(404).json({ erros: ['Cliente não encontrado.'] })
     }
 
-    res.status(500).json({
-      erros: ['Não foi possível salvar o cliente. Tente novamente.']
-    })
+    cliente.set(dados)
+    await cliente.save()
+    res.json({ mensagem: 'Cliente atualizado com sucesso.' })
+  } catch (erro) {
+    responderErroAoSalvar(erro, res)
   }
 }
 

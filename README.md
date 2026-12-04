@@ -4,7 +4,7 @@ Projeto acadêmico de gestão de pedidos de aluguel de automóveis.
 
 ## Estado atual
 
-Servidor Express com HTML, CSS e JavaScript, conexão com MongoDB e cadastro e consulta de clientes com até três vínculos empregatícios. Edição, exclusão e autenticação ainda não foram implementadas.
+Servidor Express com HTML, CSS e JavaScript, conexão com MongoDB e cadastro, consulta e edição de clientes com até três vínculos empregatícios. Exclusão e autenticação ainda não foram implementadas.
 
 ## Estrutura
 
@@ -24,7 +24,6 @@ docs/
 
 ## Documentação
 
-- [Requisitos](docs/requisitos.md)
 - [Histórias de usuário](docs/historias-usuario.md)
 
 ## Diagramas — Sprint 1
@@ -60,7 +59,7 @@ O Express entrega as páginas HTML. O formulário usa `fetch` para enviar JSON a
 
 ## Cadastro de clientes
 
-Acesse http://localhost:3000/clientes/novo. O [roteiro de validação](docs/validacao-clientes.md) descreve como conferir o cadastro, a persistência e os erros de preenchimento.
+Acesse http://localhost:3000/clientes/novo para cadastrar um cliente.
 
 ## Consulta de clientes
 
@@ -69,3 +68,9 @@ Acesse http://localhost:3000/clientes para ver a lista em ordem alfabética. O l
 As páginas HTML usam `GET /api/clientes` para a lista e `GET /api/clientes/:id` para os detalhes. Um identificador inválido recebe HTTP 400; um cliente inexistente recebe HTTP 404. A lista exibe uma mensagem quando não há cadastros.
 
 Esta versão é um incremento local: as rotas ainda não têm autenticação. A restrição por perfil será implementada antes da entrega final.
+
+## Edição de clientes
+
+Abra os dados de um cliente e clique em **Editar cliente**. O formulário carrega as informações existentes e envia as alterações por `PUT /api/clientes/:id`. É possível alterar os dados pessoais e incluir, modificar ou remover vínculos, respeitando o máximo de três.
+
+As mesmas validações do cadastro são aplicadas antes da gravação. Em caso de erro, o formulário mantém os dados preenchidos e o registro no banco permanece inalterado.
