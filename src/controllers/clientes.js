@@ -1,6 +1,7 @@
 import { fileURLToPath } from 'node:url'
 import { isObjectIdOrHexString } from 'mongoose'
 import Cliente from '../models/cliente.js'
+import Automovel from '../models/automovel.js'
 
 const formulario = fileURLToPath(new URL('../views/clientes/novo.html', import.meta.url))
 
@@ -150,12 +151,16 @@ export async function excluirCliente(req, res) {
   }
 
   try {
-    const cliente = await Cliente.findOneAndDelete(filtroCliente(req))
+    const cliente = await Cliente.findOne(filtroCliente(req))
 
     if (!cliente) {
       return res.status(404).json({ erros: ['Cliente não encontrado.'] })
     }
 
+    if (await Automovel.exists({ proprietarioModelo: 'Cliente', proprietario: cliente._id })) {
+      return res.status(409).json({ erros: ['Este cliente possui automóveis. Altere o proprietário ou exclua os veículos antes de excluir o cliente.'] })
+    }
+    await cliente.deleteOne()
     res.json({ mensagem: 'Cliente excluído com sucesso.' })
   } catch {
     res.status(500).json({ erros: ['Não foi possível excluir o cliente. Tente novamente.'] })

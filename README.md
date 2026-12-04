@@ -4,7 +4,7 @@ Projeto acadêmico de gestão de pedidos de aluguel de automóveis.
 
 ## Estado atual
 
-Servidor Express com HTML, CSS e JavaScript, conexão com MongoDB e cadastro, consulta, edição e exclusão de clientes com até três vínculos empregatícios. Cadastro de usuários, login, logout, restrições por perfil e cadastro completo de agentes implementados.
+Servidor Express com HTML, CSS e JavaScript, conexão com MongoDB e cadastro, consulta, edição e exclusão de clientes com até três vínculos empregatícios. Cadastro de usuários, login, logout, restrições por perfil e cadastro completo de agentes e automóveis implementados.
 
 ## Estrutura
 
@@ -100,3 +100,9 @@ Tecnologias: Node.js, Express, HTML, CSS, JavaScript, Mongoose, MongoDB, express
 Entre com perfil **agente** e abra **Dados do agente** na página inicial, ou acesse `/agentes`. Informe nome, CNPJ, endereço e tipo **empresa** ou **banco**. O CNPJ aceita pontuação e é armazenado com 14 dígitos; não há consulta externa nem validação dos dígitos verificadores.
 
 O cadastro da instituição fica associado à conta conectada. É possível consultar, editar e excluir os próprios dados; clientes não têm acesso a essas operações. Excluir a instituição mantém a conta de usuário. A identificação como banco será usada na concessão de crédito.
+
+## Automóveis
+
+Acesse `/automoveis` para consultar os veículos. Agentes também podem cadastrar, editar e excluir automóveis. O cadastro contém marca, modelo, ano, placa, matrícula ou identificador e proprietário atual. Placa e identificador não podem ser repetidos; a placa é armazenada em maiúsculas, sem espaços ou hífen.
+
+O proprietário deve existir no cadastro de clientes ou de agentes. A referência identifica o cliente, a empresa ou o banco pelo nome, sem copiar os dados pessoais para o automóvel. Para excluir um proprietário que possui veículos, primeiro transfira a propriedade ou exclua os automóveis vinculados.

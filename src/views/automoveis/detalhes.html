@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dados do automóvel | Aluguel de automóveis</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="/js/detalhes-automovel.js" defer></script>
+</head>
+<body>
+  <header class="cabecalho"><span class="marca" aria-hidden="true">A</span><a href="/">Aluguel de automóveis</a></header>
+  <main>
+    <a class="voltar" href="/automoveis">Voltar aos automóveis</a>
+    <h1>Dados do automóvel</h1>
+    <p id="mensagem" role="status">Carregando dados...</p>
+    <noscript>Ative o JavaScript para consultar o automóvel.</noscript>
+    <section id="detalhes" class="painel" aria-label="Dados cadastrados" hidden>
+      <dl class="dados-cliente">
+        <div><dt>Marca</dt><dd id="marca"></dd></div>
+        <div><dt>Modelo</dt><dd id="modelo"></dd></div>
+        <div><dt>Ano</dt><dd id="ano"></dd></div>
+        <div><dt>Placa</dt><dd id="placa"></dd></div>
+        <div><dt>Matrícula ou identificador</dt><dd id="matricula"></dd></div>
+        <div><dt>Proprietário atual</dt><dd id="proprietario"></dd></div>
+      </dl>
+      <p id="acoes-agente" class="acoes" hidden>
+        <a id="editar-automovel" class="botao">Editar automóvel</a>
+        <button id="excluir-automovel" class="botao botao-excluir" type="button">Excluir automóvel</button>
+      </p>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cadastrar automóvel | Aluguel de automóveis</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="/js/formulario-automovel.js" defer></script>
+</head>
+<body>
+  <header class="cabecalho"><span class="marca" aria-hidden="true">A</span><a href="/">Aluguel de automóveis</a></header>
+  <main>
+    <a id="voltar" class="voltar" href="/automoveis">Voltar aos automóveis</a>
+    <h1>Cadastrar automóvel</h1>
+    <p class="descricao">Informe os dados do veículo e selecione seu proprietário atual.</p>
+    <p id="mensagem" class="mensagem" role="status">Carregando formulário...</p>
+    <noscript>Ative o JavaScript para cadastrar ou editar o automóvel.</noscript>
+    <form id="formulario-automovel" class="formulario cadastro" hidden>
+      <fieldset>
+        <legend>Dados do automóvel</legend>
+        <div class="campos">
+          <div class="campo"><label for="marca">Marca</label><input id="marca" name="marca" maxlength="80" required></div>
+          <div class="campo"><label for="modelo">Modelo</label><input id="modelo" name="modelo" maxlength="120" required></div>
+          <div class="campo"><label for="ano">Ano</label><input id="ano" name="ano" type="number" min="1" step="1" required></div>
+          <div class="campo"><label for="placa">Placa</label><input id="placa" name="placa" maxlength="10" required></div>
+          <div class="campo campo-inteiro"><label for="matricula">Matrícula ou identificador</label><input id="matricula" name="matricula" maxlength="80" required></div>
+          <div class="campo campo-inteiro">
+            <label for="proprietario">Proprietário atual</label>
+            <select id="proprietario" name="proprietario" required><option value="">Selecione um proprietário</option></select>
+          </div>
+        </div>
+      </fieldset>
+      <div class="acoes"><button id="salvar-automovel" class="botao" type="submit" disabled>Cadastrar automóvel</button><a id="cancelar" class="voltar" href="/automoveis">Cancelar</a></div>
+    </form>
+  </main>
+</body>
+</html>
