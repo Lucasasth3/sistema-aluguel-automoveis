@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pedidos pendentes | Aluguel de automóveis</title>
+  <title>Pedidos do agente | Aluguel de automóveis</title>
   <link rel="stylesheet" href="/css/style.css">
   <script src="/js/lista-avaliacoes.js" defer></script>
 </head>
@@ -11,15 +11,19 @@
   <header class="cabecalho"><span class="marca" aria-hidden="true">A</span><a href="/">Aluguel de automóveis</a></header>
   <main>
     <a class="voltar" href="/">Voltar ao início</a>
-    <h1>Pedidos pendentes</h1>
-    <p class="descricao">Consulte as solicitações que aguardam avaliação financeira.</p>
+    <h1>Pedidos do agente</h1>
+    <p class="descricao">Consulte os pedidos pendentes e acompanhe suas avaliações.</p>
     <p><a class="voltar" href="/agentes">Dados do agente</a></p>
+    <div class="campo cadastro">
+      <label for="lista-pedidos">Exibir pedidos</label>
+      <select id="lista-pedidos"><option value="pendentes">Pendentes de análise</option><option value="minhas">Minhas avaliações</option></select>
+    </div>
     <p id="mensagem" role="status">Carregando pedidos...</p>
     <noscript>Ative o JavaScript para consultar os pedidos pendentes.</noscript>
     <div id="tabela-container" class="tabela-container" hidden>
       <table>
-        <caption class="sr-only">Pedidos aguardando análise financeira</caption>
-        <thead><tr><th scope="col">Cliente</th><th scope="col">Automóvel</th><th scope="col">Período</th><th scope="col">Criado em</th><th scope="col">Análise</th></tr></thead>
+        <caption class="sr-only">Pedidos de aluguel para o agente</caption>
+        <thead><tr><th scope="col">Cliente</th><th scope="col">Automóvel</th><th scope="col">Período</th><th scope="col">Criado em</th><th scope="col">Status</th><th scope="col">Consulta</th></tr></thead>
         <tbody id="pedidos"></tbody>
       </table>
     </div>

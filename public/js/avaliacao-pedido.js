@@ -2,6 +2,7 @@ const mensagem = document.querySelector('#mensagem')
 const conteudo = document.querySelector('#conteudo')
 const formulario = document.querySelector('#formulario-avaliacao')
 const botao = document.querySelector('#salvar-avaliacao')
+const executar = document.querySelector('#executar-contrato')
 const id = window.location.pathname.split('/').pop()
 const destino = '/api/avaliacoes/pedidos/' + encodeURIComponent(id)
 const moeda = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' })
@@ -44,6 +45,8 @@ function apresentarPedido(pedido) {
     document.querySelector('#avaliacao-parecer').textContent = pedido.avaliacao.parecer
     document.querySelector('#avaliacao-justificativa').textContent = pedido.avaliacao.justificativa
   }
+  executar.hidden = pedido.status !== 'Aprovado'
+  executar.disabled = pedido.status !== 'Aprovado'
   conteudo.hidden = false
 }
 
@@ -91,3 +94,23 @@ formulario.addEventListener('submit', async evento => {
 })
 
 carregarPedido()
+
+executar.addEventListener('click', async () => {
+  if (executar.disabled) return
+  if (!window.confirm('Confirmar o início da execução deste contrato de aluguel?')) return
+  executar.disabled = true
+  try {
+    const resposta = await fetch(destino + '/executar', { method: 'PATCH' })
+    const retorno = await resposta.json()
+    if (!resposta.ok) {
+      mostrarMensagem(retorno.erros.join(' '), true)
+      executar.disabled = false
+      return
+    }
+    apresentarPedido(retorno.pedido)
+    mostrarMensagem(retorno.mensagem)
+  } catch {
+    mostrarMensagem('Não foi possível confirmar a execução. Tente novamente.', true)
+    executar.disabled = false
+  }
+})

@@ -113,12 +113,18 @@ Entre como cliente, complete seus dados pessoais e acesse **Meus pedidos** na p�
 
 O status inicial **Pendente** significa aguardando análise. O cliente pode consultar apenas seus próprios pedidos, editar o automóvel ou período enquanto o pedido estiver pendente e cancelar uma solicitação. Um pedido cancelado permanece na consulta, não pode ser editado nem retornar à análise por uma alteração do cliente. Datas e status aparecem na lista e nos detalhes.
 
-Clientes e automóveis com pedidos associados não podem ser excluídos, para preservar as referências. Confirmação da execução e contratos de crédito ainda não foram implementados.
+Clientes e automóveis com pedidos associados não podem ser excluídos, para preservar as referências. Contratos de crédito ainda não foram implementados.
 
 ## Avaliação financeira
 
-Entre como agente, complete **Dados do agente** e abra **Avaliar pedidos**, ou `/avaliacoes`. A lista exibe somente pedidos pendentes. Em **Analisar pedido**, consulte os dados do cliente, seus empregadores e rendimentos, o automóvel e o período solicitado. Selecione **Aprovado** ou **Reprovado** e informe a justificativa.
+Entre como agente, complete **Dados do agente** e abra **Avaliar pedidos**, ou `/avaliacoes`. A lista começa pelos pedidos pendentes. Em **Minhas avaliações**, o agente acompanha os pedidos que analisou e seus status. Em **Analisar pedido**, consulte os dados do cliente, seus empregadores e rendimentos, o automóvel e o período solicitado. Selecione **Aprovado** ou **Reprovado** e informe a justificativa.
 
 O servidor registra a instituição responsável, a data da análise e o parecer, atualizando o status do pedido na mesma operação. A decisão é feita pelo agente; não há aprovação automática por faixa de renda. Pedidos cancelados ou já avaliados não podem receber outra avaliação.
 
-O cliente acompanha o parecer e a justificativa nos detalhes do próprio pedido. O agente responsável também pode reabrir a avaliação pelo endereço do pedido. O cadastro de um agente com avaliações registradas não pode ser excluído, preservando a identificação do responsável.
+O cliente acompanha o parecer e a justificativa nos detalhes do próprio pedido. O agente responsável pode reabrir a avaliação em **Minhas avaliações**. O cadastro de um agente com avaliações registradas não pode ser excluído, preservando a identificação do responsável.
+
+## Execução do contrato
+
+Em **Avaliar pedidos**, selecione **Minhas avaliações**, abra um pedido aprovado e clique em **Confirmar execução do contrato**. Somente o agente responsável pela avaliação pode confirmar. A operação mantém o parecer, a justificativa e o responsável, mudando o status de **Aprovado** para **Contrato em execução**.
+
+Pedidos pendentes, reprovados ou cancelados não podem entrar em execução. Repetir a confirmação também é bloqueado. O cliente vê o novo status nos detalhes e na lista dos próprios pedidos. O contrato de crédito é opcional e não é exigido para confirmar a execução.
