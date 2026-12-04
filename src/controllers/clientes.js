@@ -137,3 +137,21 @@ export async function consultarCliente(req, res) {
     res.status(500).json({ erros: ['Não foi possível consultar o cliente. Tente novamente.'] })
   }
 }
+
+export async function excluirCliente(req, res) {
+  if (!isObjectIdOrHexString(req.params.id)) {
+    return res.status(400).json({ erros: ['Identificador de cliente inválido.'] })
+  }
+
+  try {
+    const cliente = await Cliente.findByIdAndDelete(req.params.id)
+
+    if (!cliente) {
+      return res.status(404).json({ erros: ['Cliente não encontrado.'] })
+    }
+
+    res.json({ mensagem: 'Cliente excluído com sucesso.' })
+  } catch {
+    res.status(500).json({ erros: ['Não foi possível excluir o cliente. Tente novamente.'] })
+  }
+}

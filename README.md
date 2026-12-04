@@ -4,7 +4,7 @@ Projeto acadêmico de gestão de pedidos de aluguel de automóveis.
 
 ## Estado atual
 
-Servidor Express com HTML, CSS e JavaScript, conexão com MongoDB e cadastro, consulta e edição de clientes com até três vínculos empregatícios. Exclusão e autenticação ainda não foram implementadas.
+Servidor Express com HTML, CSS e JavaScript, conexão com MongoDB e cadastro, consulta, edição e exclusão de clientes com até três vínculos empregatícios. A autenticação ainda não foi implementada.
 
 ## Estrutura
 
@@ -74,3 +74,7 @@ Esta versão é um incremento local: as rotas ainda não têm autenticação. A 
 Abra os dados de um cliente e clique em **Editar cliente**. O formulário carrega as informações existentes e envia as alterações por `PUT /api/clientes/:id`. É possível alterar os dados pessoais e incluir, modificar ou remover vínculos, respeitando o máximo de três.
 
 As mesmas validações do cadastro são aplicadas antes da gravação. Em caso de erro, o formulário mantém os dados preenchidos e o registro no banco permanece inalterado.
+
+## Exclusão de clientes
+
+Nos dados do cliente, clique em **Excluir cliente** e confirme a exclusão. Ao cancelar a confirmação, o registro é preservado. Após excluir, o sistema retorna à lista. A operação usa `DELETE /api/clientes/:id` e remove definitivamente o cadastro do MongoDB.

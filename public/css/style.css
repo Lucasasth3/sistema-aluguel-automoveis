@@ -282,3 +282,16 @@ dd {
   overflow: hidden;
   clip-path: inset(50%);
 }
+
+.botao-excluir {
+  background: #a32e38;
+}
+
+.botao-excluir:hover {
+  background: #81242c;
+}
+
+.botao:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}

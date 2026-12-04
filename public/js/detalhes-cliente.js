@@ -41,3 +41,38 @@ async function carregarCliente() {
 }
 
 carregarCliente()
+
+const botaoExcluir = document.querySelector('#excluir-cliente')
+
+botaoExcluir.addEventListener('click', async () => {
+  if (botaoExcluir.disabled) return
+
+  const nome = document.getElementById('nome').textContent
+  const confirmou = window.confirm('Excluir o cliente ' + nome + '? Esta ação não pode ser desfeita.')
+  if (!confirmou) return
+
+  botaoExcluir.disabled = true
+  mensagem.hidden = true
+
+  try {
+    const resposta = await fetch('/api/clientes/' + encodeURIComponent(id), { method: 'DELETE' })
+    const retorno = await resposta.json()
+
+    if (!resposta.ok) {
+      mensagem.textContent = retorno.erros.join(' ')
+      mensagem.className = 'mensagem erro'
+      mensagem.setAttribute('role', 'alert')
+      mensagem.hidden = false
+      return
+    }
+
+    window.location.assign('/clientes')
+  } catch {
+    mensagem.textContent = 'Não foi possível excluir o cliente. Tente novamente.'
+    mensagem.className = 'mensagem erro'
+    mensagem.setAttribute('role', 'alert')
+    mensagem.hidden = false
+  } finally {
+    botaoExcluir.disabled = false
+  }
+})
