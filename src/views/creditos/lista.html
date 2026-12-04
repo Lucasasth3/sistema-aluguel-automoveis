@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contratos de crédito | Aluguel de automóveis</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="/js/lista-creditos.js" defer></script>
+</head>
+<body>
+  <header class="cabecalho"><span class="marca" aria-hidden="true">A</span><a href="/">Aluguel de automóveis</a></header>
+  <main>
+    <a class="voltar" href="/">Voltar ao início</a>
+    <h1>Contratos de crédito</h1>
+    <p class="descricao">Consulte os financiamentos concedidos pelo seu banco.</p>
+    <a class="botao" href="/creditos/novo">Cadastrar contrato</a>
+    <p id="mensagem" role="status">Carregando contratos...</p>
+    <noscript>Ative o JavaScript para consultar os contratos.</noscript>
+    <div id="tabela-container" class="tabela-container" hidden>
+      <table>
+        <caption class="sr-only">Contratos do banco conectado</caption>
+        <thead><tr><th scope="col">Cliente</th><th scope="col">Automóvel</th><th scope="col">Valor financiado</th><th scope="col">Prazo</th><th scope="col">Situação</th><th scope="col">Consulta</th></tr></thead>
+        <tbody id="creditos"></tbody>
+      </table>
+    </div>
+  </main>
+</body>
+</html>

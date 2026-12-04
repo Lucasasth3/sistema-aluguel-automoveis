@@ -37,6 +37,14 @@ async function carregarPedido() {
       document.querySelector('#avaliacao-justificativa').textContent = pedido.avaliacao.justificativa
       document.querySelector('#avaliacao').hidden = false
     }
+    if (pedido.credito) {
+      const moeda = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' })
+      document.querySelector('#credito-banco').textContent = pedido.credito.banco?.nome || 'Banco não encontrado'
+      document.querySelector('#credito-valor').textContent = moeda.format(pedido.credito.valorFinanciado)
+      document.querySelector('#credito-prazo').textContent = pedido.credito.prazoMeses + ' meses'
+      document.querySelector('#credito-situacao').textContent = pedido.credito.situacao
+      document.querySelector('#credito').hidden = false
+    }
     editar.href = '/pedidos/' + encodeURIComponent(id) + '/editar'
     editar.hidden = pedido.status !== 'Pendente'
     cancelar.hidden = pedido.status === 'Cancelado'

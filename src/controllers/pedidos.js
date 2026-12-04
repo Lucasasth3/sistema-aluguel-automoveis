@@ -3,6 +3,7 @@ import { isObjectIdOrHexString } from 'mongoose'
 import Pedido from '../models/pedido.js'
 import Cliente from '../models/cliente.js'
 import Automovel from '../models/automovel.js'
+import ContratoCredito from '../models/contrato-credito.js'
 
 function lerData(valor) {
   if (typeof valor !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(valor)) return null
@@ -59,6 +60,7 @@ export async function consultarPedido(req, res) {
     const pedido = await Pedido.findOne({ _id: req.params.id, cliente: cliente._id }).select('-__v')
       .populate('cliente', 'nome').populate('automovel', 'marca modelo ano placa matricula').populate('agente', 'nome tipo').lean()
     if (!pedido) return res.status(404).json({ erros: ['Pedido não encontrado.'] })
+    pedido.credito = await ContratoCredito.findOne({ pedido: pedido._id }).select('-__v').populate('banco', 'nome tipo').lean()
     res.json(pedido)
   } catch {
     res.status(500).json({ erros: ['Não foi possível consultar o pedido. Tente novamente.'] })

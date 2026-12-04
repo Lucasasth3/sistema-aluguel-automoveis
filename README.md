@@ -113,7 +113,7 @@ Entre como cliente, complete seus dados pessoais e acesse **Meus pedidos** na p�
 
 O status inicial **Pendente** significa aguardando análise. O cliente pode consultar apenas seus próprios pedidos, editar o automóvel ou período enquanto o pedido estiver pendente e cancelar uma solicitação. Um pedido cancelado permanece na consulta, não pode ser editado nem retornar à análise por uma alteração do cliente. Datas e status aparecem na lista e nos detalhes.
 
-Clientes e automóveis com pedidos associados não podem ser excluídos, para preservar as referências. Contratos de crédito ainda não foram implementados.
+Clientes e automóveis com pedidos associados não podem ser excluídos, para preservar as referências. Contratos de crédito opcionais são gerenciados por bancos.
 
 ## Avaliação financeira
 
@@ -128,3 +128,13 @@ O cliente acompanha o parecer e a justificativa nos detalhes do próprio pedido.
 Em **Avaliar pedidos**, selecione **Minhas avaliações**, abra um pedido aprovado e clique em **Confirmar execução do contrato**. Somente o agente responsável pela avaliação pode confirmar. A operação mantém o parecer, a justificativa e o responsável, mudando o status de **Aprovado** para **Contrato em execução**.
 
 Pedidos pendentes, reprovados ou cancelados não podem entrar em execução. Repetir a confirmação também é bloqueado. O cliente vê o novo status nos detalhes e na lista dos próprios pedidos. O contrato de crédito é opcional e não é exigido para confirmar a execução.
+
+## Contratos de crédito
+
+Entre com um agente cadastrado como **banco** e abra **Contratos de crédito** na página inicial, ou `/creditos`. O banco pode cadastrar, consultar, editar e excluir seus contratos. Empresas e clientes não podem conceder crédito. O cliente consulta o financiamento nos detalhes do próprio pedido.
+
+Cada contrato está associado a um pedido aprovado ou em execução e ao banco conectado. O banco é definido pelo servidor. Cada pedido pode ter um contrato de crédito; o financiamento é opcional e não é necessário para colocar o aluguel em execução. Na edição, o pedido e o banco permanecem os mesmos.
+
+Os dados do crédito são **valor financiado positivo**, **prazo em meses inteiros** e situação **Ativo**, **Quitado** ou **Cancelado**. A situação financeira é mantida pelo banco: cancelar o pedido de aluguel não altera automaticamente o contrato de crédito. Excluir o crédito não apaga nem muda o status do pedido.
+
+Um banco com contratos associados não pode ser excluído nem transformado em empresa. A implementação registra os dados do financiamento, sem processamento de pagamentos ou cálculo de juros.

@@ -30,6 +30,14 @@ async function carregarSessao() {
     document.querySelector('#area-agente').hidden = usuario.perfil !== 'agente'
     document.querySelector('#area-pedidos').hidden = usuario.perfil !== 'cliente'
 
+    if (usuario.perfil === 'agente') {
+      const respostaAgente = await fetch('/api/agentes/meu')
+      if (respostaAgente.ok) {
+        const agente = await respostaAgente.json()
+        document.querySelector('#acesso-creditos').hidden = agente?.tipo !== 'banco'
+      }
+    }
+
     if (usuario.perfil === 'cliente') {
       document.querySelector('#aviso-titulo').textContent = 'Meus dados'
       document.querySelector('#descricao-clientes').textContent = 'Cadastre ou atualize os dados usados nos seus pedidos de aluguel.'

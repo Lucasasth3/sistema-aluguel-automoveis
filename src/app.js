@@ -7,6 +7,7 @@ import agentesRoutes from './routes/agentes.js'
 import automoveisRoutes from './routes/automoveis.js'
 import pedidosRoutes from './routes/pedidos.js'
 import avaliacoesRoutes from './routes/avaliacoes.js'
+import creditosRoutes from './routes/creditos.js'
 import autenticacaoRoutes from './routes/autenticacao.js'
 import { criarSessao } from './config/sessao.js'
 
@@ -23,6 +24,7 @@ app.use(agentesRoutes)
 app.use(automoveisRoutes)
 app.use(pedidosRoutes)
 app.use(avaliacoesRoutes)
+app.use(creditosRoutes)
 app.use(clientesRoutes)
 
 app.use((_req, res) => {

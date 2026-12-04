@@ -2,6 +2,7 @@ import { fileURLToPath } from 'node:url'
 import Agente from '../models/agente.js'
 import Automovel from '../models/automovel.js'
 import Pedido from '../models/pedido.js'
+import ContratoCredito from '../models/contrato-credito.js'
 
 function obterDados(corpo = {}) {
   return { nome: corpo.nome, cnpj: corpo.cnpj, endereco: corpo.endereco, tipo: corpo.tipo }
@@ -49,6 +50,9 @@ export async function atualizarAgente(req, res) {
     const agente = await Agente.findOne({ usuario: req.session.usuario.id })
     if (!agente) return res.status(404).json({ erros: ['Agente não encontrado. Cadastre a instituição primeiro.'] })
 
+    if (agente.tipo === 'banco' && req.body?.tipo !== 'banco' && await ContratoCredito.exists({ banco: agente._id })) {
+      return res.status(409).json({ erros: ['Um banco com contratos de crédito não pode ser alterado para empresa.'] })
+    }
     agente.set(obterDados(req.body || {}))
     await agente.save()
     res.json({ mensagem: 'Agente atualizado com sucesso.', agente: dadosPublicos(agente) })
@@ -66,6 +70,9 @@ export async function excluirAgente(req, res) {
     }
     if (await Pedido.exists({ agente: agente._id })) {
       return res.status(409).json({ erros: ['Este agente possui avaliações registradas e não pode ser excluído.'] })
+    }
+    if (await ContratoCredito.exists({ banco: agente._id })) {
+      return res.status(409).json({ erros: ['Este banco possui contratos de crédito e não pode ser excluído.'] })
     }
     await agente.deleteOne()
     res.json({ mensagem: 'Cadastro da instituição excluído. Sua conta de acesso foi mantida.' })
