@@ -5,7 +5,9 @@ const cadastrando = formulario.dataset.operacao === 'cadastro'
 
 formulario.addEventListener('submit', async evento => {
   evento.preventDefault()
-  if (botao.disabled) return
+  if (botao.disabled) {
+    return
+  }
   botao.disabled = true
   mensagem.hidden = true
 

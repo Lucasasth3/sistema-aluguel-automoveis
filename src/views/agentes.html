@@ -1,62 +1,89 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dados do agente | Aluguel de automóveis</title>
-  <link rel="stylesheet" href="/css/style.css">
-  <script src="/js/agentes.js" defer></script>
-</head>
-<body>
-  <header class="cabecalho"><span class="marca" aria-hidden="true">A</span><a href="/">Aluguel de automóveis</a></header>
-  <main class="cadastro">
-    <a class="voltar" href="/">Voltar ao início</a>
-    <h1>Dados do agente</h1>
-    <p class="descricao">Identifique a empresa ou o banco que você representa.</p>
-    <p id="mensagem" class="mensagem" role="status">Carregando cadastro...</p>
-    <noscript>Ative o JavaScript para consultar ou alterar os dados do agente.</noscript>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dados do agente | Aluguel de automóveis</title>
+    <link rel="stylesheet" href="/css/style.css" />
+    <script src="/js/agentes.js" defer></script>
+  </head>
+  <body>
+    <header class="cabecalho">
+      <span class="marca" aria-hidden="true">A</span>
+      <a href="/">Aluguel de automóveis</a>
+    </header>
+    <main class="cadastro">
+      <a class="voltar" href="/">Voltar ao início</a>
+      <h1>Dados do agente</h1>
+      <p class="descricao">Identifique a empresa ou o banco que você representa.</p>
+      <p id="mensagem" class="mensagem" role="status">Carregando cadastro...</p>
+      <noscript>Ative o JavaScript para consultar ou alterar os dados do agente.</noscript>
 
-    <section id="dados-agente" class="painel" aria-labelledby="instituicao-titulo" hidden>
-      <h2 id="instituicao-titulo">Instituição cadastrada</h2>
-      <dl class="dados-cliente">
-        <div><dt>Nome</dt><dd id="dado-nome"></dd></div>
-        <div><dt>CNPJ</dt><dd id="dado-cnpj"></dd></div>
-        <div><dt>Endereço</dt><dd id="dado-endereco"></dd></div>
-        <div><dt>Tipo</dt><dd id="dado-tipo"></dd></div>
-      </dl>
-      <p class="acoes">
-        <button id="editar-agente" class="botao" type="button">Editar agente</button>
-        <button id="excluir-agente" class="botao botao-excluir" type="button">Excluir cadastro</button>
-      </p>
-    </section>
+      <section id="dados-agente" class="painel" aria-labelledby="instituicao-titulo" hidden>
+        <h2 id="instituicao-titulo">Instituição cadastrada</h2>
+        <dl class="dados-cliente">
+          <div>
+            <dt>Nome</dt>
+            <dd id="dado-nome"></dd>
+          </div>
+          <div>
+            <dt>CNPJ</dt>
+            <dd id="dado-cnpj"></dd>
+          </div>
+          <div>
+            <dt>Endereço</dt>
+            <dd id="dado-endereco"></dd>
+          </div>
+          <div>
+            <dt>Tipo</dt>
+            <dd id="dado-tipo"></dd>
+          </div>
+        </dl>
+        <p class="acoes">
+          <button id="editar-agente" class="botao" type="button">Editar agente</button>
+          <button id="excluir-agente" class="botao botao-excluir" type="button">
+            Excluir cadastro
+          </button>
+        </p>
+      </section>
 
-    <form id="formulario-agente" class="formulario" hidden>
-      <fieldset>
-        <legend>Dados da instituição</legend>
-        <div class="campos">
-          <div class="campo campo-inteiro">
-            <label for="nome">Nome</label><input id="nome" name="nome" maxlength="120" required>
+      <form id="formulario-agente" class="formulario" hidden>
+        <fieldset>
+          <legend>Dados da instituição</legend>
+          <div class="campos">
+            <div class="campo campo-inteiro">
+              <label for="nome">Nome</label>
+              <input id="nome" name="nome" maxlength="120" required />
+            </div>
+            <div class="campo">
+              <label for="cnpj">CNPJ</label>
+              <input
+                id="cnpj"
+                name="cnpj"
+                inputmode="numeric"
+                maxlength="18"
+                placeholder="00.000.000/0000-00"
+                required
+              />
+            </div>
+            <div class="campo">
+              <label for="tipo">Tipo</label>
+              <select id="tipo" name="tipo" required>
+                <option value="empresa">Empresa</option>
+                <option value="banco">Banco</option>
+              </select>
+            </div>
+            <div class="campo campo-inteiro">
+              <label for="endereco">Endereço</label>
+              <input id="endereco" name="endereco" maxlength="250" required />
+            </div>
           </div>
-          <div class="campo">
-            <label for="cnpj">CNPJ</label><input id="cnpj" name="cnpj" inputmode="numeric" maxlength="18" placeholder="00.000.000/0000-00" required>
-          </div>
-          <div class="campo">
-            <label for="tipo">Tipo</label>
-            <select id="tipo" name="tipo" required>
-              <option value="empresa">Empresa</option>
-              <option value="banco">Banco</option>
-            </select>
-          </div>
-          <div class="campo campo-inteiro">
-            <label for="endereco">Endereço</label><input id="endereco" name="endereco" maxlength="250" required>
-          </div>
+        </fieldset>
+        <div class="acoes">
+          <button id="salvar-agente" class="botao" type="submit">Cadastrar agente</button>
+          <button id="cancelar-edicao" class="botao" type="button" hidden>Cancelar</button>
         </div>
-      </fieldset>
-      <div class="acoes">
-        <button id="salvar-agente" class="botao" type="submit">Cadastrar agente</button>
-        <button id="cancelar-edicao" class="botao" type="button" hidden>Cancelar</button>
-      </div>
-    </form>
-  </main>
-</body>
+      </form>
+    </main>
+  </body>
 </html>

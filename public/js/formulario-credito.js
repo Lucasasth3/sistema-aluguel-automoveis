@@ -16,8 +16,15 @@ function mostrarErro(texto) {
 function adicionarPedido(pedido) {
   const opcao = document.createElement('option')
   opcao.value = pedido._id
-  const veiculo = pedido.automovel ? pedido.automovel.marca + ' ' + pedido.automovel.modelo + ' — ' + pedido.automovel.placa : 'Automóvel não encontrado'
-  opcao.textContent = (pedido.cliente?.nome || 'Cliente não encontrado') + ' — ' + veiculo + ' — ' + pedido.inicio.slice(0, 10).split('-').reverse().join('/')
+  const veiculo = pedido.automovel
+    ? pedido.automovel.marca + ' ' + pedido.automovel.modelo + ' — ' + pedido.automovel.placa
+    : 'Automóvel não encontrado'
+  opcao.textContent =
+    (pedido.cliente?.nome || 'Cliente não encontrado') +
+    ' — ' +
+    veiculo +
+    ' — ' +
+    pedido.inicio.slice(0, 10).split('-').reverse().join('/')
   formulario.elements.pedido.append(opcao)
 }
 
@@ -37,13 +44,17 @@ async function carregarFormulario() {
       adicionarPedido(dados.pedido)
       formulario.elements.pedido.value = dados.pedido._id
       formulario.elements.pedido.disabled = true
-      for (const campo of ['valorFinanciado', 'prazoMeses', 'situacao']) formulario.elements[campo].value = dados[campo]
+      for (const campo of ['valorFinanciado', 'prazoMeses', 'situacao']) {
+        formulario.elements[campo].value = dados[campo]
+      }
     } else {
       if (dados.length === 0) {
         mostrarErro('Não há pedidos aprovados ou em execução sem contrato de crédito.')
         return
       }
-      for (const pedido of dados) adicionarPedido(pedido)
+      for (const pedido of dados) {
+        adicionarPedido(pedido)
+      }
     }
     formulario.hidden = false
     botao.disabled = false
@@ -55,14 +66,26 @@ async function carregarFormulario() {
 
 formulario.addEventListener('submit', async evento => {
   evento.preventDefault()
-  if (botao.disabled) return
+  if (botao.disabled) {
+    return
+  }
   botao.disabled = true
   mensagem.hidden = true
   const campos = formulario.elements
-  const dados = { valorFinanciado: Number(campos.valorFinanciado.value), prazoMeses: Number(campos.prazoMeses.value), situacao: campos.situacao.value }
-  if (!editando) dados.pedido = campos.pedido.value
+  const dados = {
+    valorFinanciado: Number(campos.valorFinanciado.value),
+    prazoMeses: Number(campos.prazoMeses.value),
+    situacao: campos.situacao.value
+  }
+  if (!editando) {
+    dados.pedido = campos.pedido.value
+  }
   try {
-    const resposta = await fetch(destino, { method: editando ? 'PUT' : 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(dados) })
+    const resposta = await fetch(destino, {
+      method: editando ? 'PUT' : 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(dados)
+    })
     const retorno = await resposta.json()
     if (!resposta.ok) {
       mostrarErro(retorno.erros.join(' '))

@@ -1,21 +1,24 @@
 import mongoose from 'mongoose'
 
-const vinculoEmpregaticioSchema = new mongoose.Schema({
-  empregador: {
-    type: String,
-    required: [true, 'Informe o empregador.'],
-    trim: true
-  },
-  rendimento: {
-    type: Number,
-    required: [true, 'Informe o rendimento.'],
-    min: [0, 'O rendimento não pode ser negativo.'],
-    validate: {
-      validator: Number.isFinite,
-      message: 'Informe um rendimento válido.'
+const vinculoEmpregaticioSchema = new mongoose.Schema(
+  {
+    empregador: {
+      type: String,
+      required: [true, 'Informe o empregador.'],
+      trim: true
+    },
+    rendimento: {
+      type: Number,
+      required: [true, 'Informe o rendimento.'],
+      min: [0, 'O rendimento não pode ser negativo.'],
+      validate: {
+        validator: Number.isFinite,
+        message: 'Informe um rendimento válido.'
+      }
     }
-  }
-}, { _id: false })
+  },
+  { _id: false }
+)
 
 const clienteSchema = new mongoose.Schema({
   usuario: { type: mongoose.Schema.Types.ObjectId, ref: 'Usuario', unique: true, sparse: true },

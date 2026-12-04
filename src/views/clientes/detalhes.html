@@ -1,42 +1,59 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dados do cliente | Aluguel de automóveis</title>
-  <link rel="stylesheet" href="/css/style.css">
-  <script src="/js/detalhes-cliente.js" defer></script>
-</head>
-<body>
-  <header class="cabecalho">
-    <span class="marca" aria-hidden="true">A</span>
-    <a href="/">Aluguel de automóveis</a>
-  </header>
-  <main class="cadastro">
-    <a class="voltar" href="/clientes">Voltar aos clientes</a>
-    <h1>Dados do cliente</h1>
-    <p id="mensagem" role="status">Carregando dados...</p>
-    <noscript>Ative o JavaScript para consultar o cliente.</noscript>
-    <div id="detalhes" hidden>
-      <div class="acoes">
-        <a id="editar-cliente" class="botao">Editar cliente</a>
-        <button id="excluir-cliente" class="botao botao-excluir" type="button">Excluir cliente</button>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dados do cliente | Aluguel de automóveis</title>
+    <link rel="stylesheet" href="/css/style.css" />
+    <script src="/js/detalhes-cliente.js" defer></script>
+  </head>
+  <body>
+    <header class="cabecalho">
+      <span class="marca" aria-hidden="true">A</span>
+      <a href="/">Aluguel de automóveis</a>
+    </header>
+    <main class="cadastro">
+      <a class="voltar" href="/clientes">Voltar aos clientes</a>
+      <h1>Dados do cliente</h1>
+      <p id="mensagem" role="status">Carregando dados...</p>
+      <noscript>Ative o JavaScript para consultar o cliente.</noscript>
+      <div id="detalhes" hidden>
+        <div class="acoes">
+          <a id="editar-cliente" class="botao">Editar cliente</a>
+          <button id="excluir-cliente" class="botao botao-excluir" type="button">
+            Excluir cliente
+          </button>
+        </div>
+        <section class="painel" aria-labelledby="dados-titulo">
+          <h2 id="dados-titulo">Dados pessoais</h2>
+          <dl class="dados-cliente">
+            <div>
+              <dt>Nome</dt>
+              <dd id="nome"></dd>
+            </div>
+            <div>
+              <dt>CPF</dt>
+              <dd id="cpf"></dd>
+            </div>
+            <div>
+              <dt>RG</dt>
+              <dd id="rg"></dd>
+            </div>
+            <div>
+              <dt>Endereço</dt>
+              <dd id="endereco"></dd>
+            </div>
+            <div>
+              <dt>Profissão</dt>
+              <dd id="profissao"></dd>
+            </div>
+          </dl>
+        </section>
+        <section class="painel" aria-labelledby="vinculos-titulo">
+          <h2 id="vinculos-titulo">Vínculos empregatícios</h2>
+          <div id="vinculos"></div>
+        </section>
       </div>
-      <section class="painel" aria-labelledby="dados-titulo">
-        <h2 id="dados-titulo">Dados pessoais</h2>
-        <dl class="dados-cliente">
-          <div><dt>Nome</dt><dd id="nome"></dd></div>
-          <div><dt>CPF</dt><dd id="cpf"></dd></div>
-          <div><dt>RG</dt><dd id="rg"></dd></div>
-          <div><dt>Endereço</dt><dd id="endereco"></dd></div>
-          <div><dt>Profissão</dt><dd id="profissao"></dd></div>
-        </dl>
-      </section>
-      <section class="painel" aria-labelledby="vinculos-titulo">
-        <h2 id="vinculos-titulo">Vínculos empregatícios</h2>
-        <div id="vinculos"></div>
-      </section>
-    </div>
-  </main>
-</body>
+    </main>
+  </body>
 </html>

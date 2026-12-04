@@ -23,24 +23,35 @@ async function carregarPedido() {
       mostrarMensagem(pedido.erros.join(' '), true)
       return
     }
-    document.querySelector('#cliente').textContent = pedido.cliente?.nome || 'Cliente não encontrado'
+    document.querySelector('#cliente').textContent =
+      pedido.cliente?.nome || 'Cliente não encontrado'
     document.querySelector('#automovel').textContent = pedido.automovel
       ? pedido.automovel.marca + ' ' + pedido.automovel.modelo + ' — ' + pedido.automovel.placa
       : 'Automóvel não encontrado'
-    document.querySelector('#periodo').textContent = formatarData(pedido.inicio) + ' a ' + formatarData(pedido.fim)
-    document.querySelector('#criado-em').textContent = new Date(pedido.criadoEm).toLocaleString('pt-BR')
+    document.querySelector('#periodo').textContent =
+      formatarData(pedido.inicio) + ' a ' + formatarData(pedido.fim)
+    document.querySelector('#criado-em').textContent = new Date(pedido.criadoEm).toLocaleString(
+      'pt-BR'
+    )
     document.querySelector('#status').textContent = pedido.status
-    document.querySelector('#agente').textContent = pedido.agente?.nome || 'Nenhum agente registrado'
+    document.querySelector('#agente').textContent =
+      pedido.agente?.nome || 'Nenhum agente registrado'
     if (pedido.avaliacao) {
-      document.querySelector('#avaliacao-data').textContent = new Date(pedido.avaliacao.data).toLocaleString('pt-BR')
+      document.querySelector('#avaliacao-data').textContent = new Date(
+        pedido.avaliacao.data
+      ).toLocaleString('pt-BR')
       document.querySelector('#avaliacao-parecer').textContent = pedido.avaliacao.parecer
-      document.querySelector('#avaliacao-justificativa').textContent = pedido.avaliacao.justificativa
+      document.querySelector('#avaliacao-justificativa').textContent =
+        pedido.avaliacao.justificativa
       document.querySelector('#avaliacao').hidden = false
     }
     if (pedido.credito) {
       const moeda = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' })
-      document.querySelector('#credito-banco').textContent = pedido.credito.banco?.nome || 'Banco não encontrado'
-      document.querySelector('#credito-valor').textContent = moeda.format(pedido.credito.valorFinanciado)
+      document.querySelector('#credito-banco').textContent =
+        pedido.credito.banco?.nome || 'Banco não encontrado'
+      document.querySelector('#credito-valor').textContent = moeda.format(
+        pedido.credito.valorFinanciado
+      )
       document.querySelector('#credito-prazo').textContent = pedido.credito.prazoMeses + ' meses'
       document.querySelector('#credito-situacao').textContent = pedido.credito.situacao
       document.querySelector('#credito').hidden = false
@@ -51,16 +62,25 @@ async function carregarPedido() {
     detalhes.hidden = false
     mensagem.hidden = true
   } catch {
-    mostrarMensagem('Não foi possível carregar o pedido. Atualize a página para tentar novamente.', true)
+    mostrarMensagem(
+      'Não foi possível carregar o pedido. Atualize a página para tentar novamente.',
+      true
+    )
   }
 }
 
 cancelar.addEventListener('click', async () => {
-  if (cancelar.disabled) return
-  if (!window.confirm('Cancelar este pedido de aluguel?')) return
+  if (cancelar.disabled) {
+    return
+  }
+  if (!window.confirm('Cancelar este pedido de aluguel?')) {
+    return
+  }
   cancelar.disabled = true
   try {
-    const resposta = await fetch('/api/pedidos/' + encodeURIComponent(id) + '/cancelar', { method: 'PATCH' })
+    const resposta = await fetch('/api/pedidos/' + encodeURIComponent(id) + '/cancelar', {
+      method: 'PATCH'
+    })
     const retorno = await resposta.json()
     if (!resposta.ok) {
       mostrarMensagem(retorno.erros.join(' '), true)

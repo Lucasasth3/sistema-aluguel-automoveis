@@ -30,11 +30,13 @@ async function carregarCliente() {
       vinculos.append(item)
     }
 
-    document.querySelector('#editar-cliente').href = '/clientes/' + encodeURIComponent(id) + '/editar'
+    document.querySelector('#editar-cliente').href =
+      '/clientes/' + encodeURIComponent(id) + '/editar'
     mensagem.hidden = true
     detalhes.hidden = false
   } catch {
-    mensagem.textContent = 'Não foi possível carregar os dados. Atualize a página para tentar novamente.'
+    mensagem.textContent =
+      'Não foi possível carregar os dados. Atualize a página para tentar novamente.'
     mensagem.className = 'mensagem erro'
     mensagem.setAttribute('role', 'alert')
   }
@@ -45,11 +47,17 @@ carregarCliente()
 const botaoExcluir = document.querySelector('#excluir-cliente')
 
 botaoExcluir.addEventListener('click', async () => {
-  if (botaoExcluir.disabled) return
+  if (botaoExcluir.disabled) {
+    return
+  }
 
   const nome = document.getElementById('nome').textContent
-  const confirmou = window.confirm('Excluir o cliente ' + nome + '? Esta ação não pode ser desfeita.')
-  if (!confirmou) return
+  const confirmou = window.confirm(
+    'Excluir o cliente ' + nome + '? Esta ação não pode ser desfeita.'
+  )
+  if (!confirmou) {
+    return
+  }
 
   botaoExcluir.disabled = true
   mensagem.hidden = true

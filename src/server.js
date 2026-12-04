@@ -15,7 +15,7 @@ async function iniciar() {
     console.log('Servidor disponível em http://localhost:' + port)
   })
 
-  server.on('error', async (error) => {
+  server.on('error', async error => {
     if (error.code === 'EADDRINUSE') {
       console.error('A porta ' + port + ' já está em uso. Encerre o outro servidor.')
     } else {
@@ -28,7 +28,9 @@ async function iniciar() {
 }
 
 iniciar().catch(async () => {
-  console.error('Não foi possível iniciar o sistema. Confira MONGODB_URI, SESSION_SECRET e o acesso ao banco.')
+  console.error(
+    'Não foi possível iniciar o sistema. Confira MONGODB_URI, SESSION_SECRET e o acesso ao banco.'
+  )
   await desconectarBanco()
   process.exitCode = 1
 })

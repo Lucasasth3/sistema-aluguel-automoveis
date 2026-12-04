@@ -21,11 +21,21 @@ export function mostrarCadastro(_req, res) {
 export async function cadastrarUsuario(req, res) {
   const { nome, email, senha, perfil } = req.body || {}
 
-  if (typeof nome !== 'string' || !nome.trim() || nome.trim().length > 120 ||
-      typeof email !== 'string' || email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()) ||
-      typeof senha !== 'string' || senha.length < 8 || senha.length > 128 ||
-      !['cliente', 'agente'].includes(perfil)) {
-    return res.status(400).json({ erros: ['Informe nome, e-mail válido, perfil e senha de 8 a 128 caracteres.'] })
+  if (
+    typeof nome !== 'string' ||
+    !nome.trim() ||
+    nome.trim().length > 120 ||
+    typeof email !== 'string' ||
+    email.length > 254 ||
+    !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()) ||
+    typeof senha !== 'string' ||
+    senha.length < 8 ||
+    senha.length > 128 ||
+    !['cliente', 'agente'].includes(perfil)
+  ) {
+    return res
+      .status(400)
+      .json({ erros: ['Informe nome, e-mail válido, perfil e senha de 8 a 128 caracteres.'] })
   }
 
   try {
@@ -47,9 +57,13 @@ export async function entrar(req, res, next) {
   }
 
   try {
-    const usuario = await Usuario.findOne({ email: email.trim().toLowerCase() }).select('+senhaHash')
+    const usuario = await Usuario.findOne({ email: email.trim().toLowerCase() }).select(
+      '+senhaHash'
+    )
 
-    if (!usuario) return res.status(401).json({ erros: ['E-mail ou senha incorretos.'] })
+    if (!usuario) {
+      return res.status(401).json({ erros: ['E-mail ou senha incorretos.'] })
+    }
 
     const [salt, hash] = usuario.senhaHash.split(':')
     const hashInformado = (await gerarHash(senha, salt)).split(':')[1]
@@ -59,10 +73,14 @@ export async function entrar(req, res, next) {
     }
 
     req.session.regenerate(erro => {
-      if (erro) return next(erro)
+      if (erro) {
+        return next(erro)
+      }
       req.session.usuario = { id: usuario.id, nome: usuario.nome, perfil: usuario.perfil }
       req.session.save(erro => {
-        if (erro) return next(erro)
+        if (erro) {
+          return next(erro)
+        }
         res.json({ mensagem: 'Acesso autorizado.' })
       })
     })
@@ -78,7 +96,9 @@ export function consultarSessao(req, res) {
 
 export function sair(req, res, next) {
   req.session.destroy(erro => {
-    if (erro) return next(erro)
+    if (erro) {
+      return next(erro)
+    }
     res.clearCookie('aluguel.sid', { path: '/' })
     res.json({ mensagem: 'Você saiu da conta.' })
   })

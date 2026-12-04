@@ -1,35 +1,51 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Solicitar aluguel | Aluguel de automóveis</title>
-  <link rel="stylesheet" href="/css/style.css">
-  <script src="/js/formulario-pedido.js" defer></script>
-</head>
-<body>
-  <header class="cabecalho"><span class="marca" aria-hidden="true">A</span><a href="/">Aluguel de automóveis</a></header>
-  <main>
-    <a class="voltar" href="/pedidos">Voltar aos pedidos</a>
-    <h1>Solicitar aluguel</h1>
-    <p class="descricao">Escolha um automóvel e informe o período desejado.</p>
-    <p id="mensagem" class="mensagem" role="status">Carregando formulário...</p>
-    <noscript>Ative o JavaScript para solicitar o aluguel.</noscript>
-    <p id="completar-cadastro" hidden><a class="voltar" href="/clientes/novo">Completar meus dados</a></p>
-    <form id="formulario-pedido" class="formulario cadastro" hidden>
-      <fieldset>
-        <legend>Pedido de aluguel</legend>
-        <div class="campos">
-          <div class="campo campo-inteiro">
-            <label for="automovel">Automóvel</label>
-            <select id="automovel" name="automovel" required><option value="">Selecione um automóvel</option></select>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Solicitar aluguel | Aluguel de automóveis</title>
+    <link rel="stylesheet" href="/css/style.css" />
+    <script src="/js/formulario-pedido.js" defer></script>
+  </head>
+  <body>
+    <header class="cabecalho">
+      <span class="marca" aria-hidden="true">A</span>
+      <a href="/">Aluguel de automóveis</a>
+    </header>
+    <main>
+      <a class="voltar" href="/pedidos">Voltar aos pedidos</a>
+      <h1>Solicitar aluguel</h1>
+      <p class="descricao">Escolha um automóvel e informe o período desejado.</p>
+      <p id="mensagem" class="mensagem" role="status">Carregando formulário...</p>
+      <noscript>Ative o JavaScript para solicitar o aluguel.</noscript>
+      <p id="completar-cadastro" hidden>
+        <a class="voltar" href="/clientes/novo">Completar meus dados</a>
+      </p>
+      <form id="formulario-pedido" class="formulario cadastro" hidden>
+        <fieldset>
+          <legend>Pedido de aluguel</legend>
+          <div class="campos">
+            <div class="campo campo-inteiro">
+              <label for="automovel">Automóvel</label>
+              <select id="automovel" name="automovel" required>
+                <option value="">Selecione um automóvel</option>
+              </select>
+            </div>
+            <div class="campo">
+              <label for="inicio">Início do aluguel</label>
+              <input id="inicio" name="inicio" type="date" required />
+            </div>
+            <div class="campo">
+              <label for="fim">Fim do aluguel</label>
+              <input id="fim" name="fim" type="date" required />
+            </div>
           </div>
-          <div class="campo"><label for="inicio">Início do aluguel</label><input id="inicio" name="inicio" type="date" required></div>
-          <div class="campo"><label for="fim">Fim do aluguel</label><input id="fim" name="fim" type="date" required></div>
+        </fieldset>
+        <div class="acoes">
+          <button id="salvar-pedido" class="botao" type="submit" disabled>Enviar pedido</button>
+          <a id="cancelar" class="voltar" href="/pedidos">Voltar sem salvar</a>
         </div>
-      </fieldset>
-      <div class="acoes"><button id="salvar-pedido" class="botao" type="submit" disabled>Enviar pedido</button><a id="cancelar" class="voltar" href="/pedidos">Voltar sem salvar</a></div>
-    </form>
-  </main>
-</body>
+      </form>
+    </main>
+  </body>
 </html>

@@ -76,11 +76,17 @@ formulario.elements.inicio.addEventListener('change', () => {
 
 formulario.addEventListener('submit', async evento => {
   evento.preventDefault()
-  if (botao.disabled) return
+  if (botao.disabled) {
+    return
+  }
   botao.disabled = true
   mensagem.hidden = true
   const campos = formulario.elements
-  const dados = { automovel: campos.automovel.value, inicio: campos.inicio.value, fim: campos.fim.value }
+  const dados = {
+    automovel: campos.automovel.value,
+    inicio: campos.inicio.value,
+    fim: campos.fim.value
+  }
   try {
     const resposta = await fetch(destino, {
       method: editando ? 'PUT' : 'POST',

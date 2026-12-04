@@ -1,28 +1,41 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Automóveis | Aluguel de automóveis</title>
-  <link rel="stylesheet" href="/css/style.css">
-  <script src="/js/lista-automoveis.js" defer></script>
-</head>
-<body>
-  <header class="cabecalho"><span class="marca" aria-hidden="true">A</span><a href="/">Aluguel de automóveis</a></header>
-  <main>
-    <a class="voltar" href="/">Voltar ao início</a>
-    <h1>Automóveis</h1>
-    <p class="descricao">Consulte os veículos e seus proprietários.</p>
-    <a id="cadastrar-automovel" class="botao" href="/automoveis/novo" hidden>Cadastrar automóvel</a>
-    <p id="mensagem" role="status">Carregando automóveis...</p>
-    <noscript>Ative o JavaScript para consultar os automóveis.</noscript>
-    <div id="tabela-container" class="tabela-container" hidden>
-      <table>
-        <caption class="sr-only">Automóveis cadastrados</caption>
-        <thead><tr><th scope="col">Marca e modelo</th><th scope="col">Ano</th><th scope="col">Placa</th><th scope="col">Proprietário</th><th scope="col">Consulta</th></tr></thead>
-        <tbody id="automoveis"></tbody>
-      </table>
-    </div>
-  </main>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Automóveis | Aluguel de automóveis</title>
+    <link rel="stylesheet" href="/css/style.css" />
+    <script src="/js/lista-automoveis.js" defer></script>
+  </head>
+  <body>
+    <header class="cabecalho">
+      <span class="marca" aria-hidden="true">A</span>
+      <a href="/">Aluguel de automóveis</a>
+    </header>
+    <main>
+      <a class="voltar" href="/">Voltar ao início</a>
+      <h1>Automóveis</h1>
+      <p class="descricao">Consulte os veículos e seus proprietários.</p>
+      <a id="cadastrar-automovel" class="botao" href="/automoveis/novo" hidden>
+        Cadastrar automóvel
+      </a>
+      <p id="mensagem" role="status">Carregando automóveis...</p>
+      <noscript>Ative o JavaScript para consultar os automóveis.</noscript>
+      <div id="tabela-container" class="tabela-container" hidden>
+        <table>
+          <caption class="sr-only">Automóveis cadastrados</caption>
+          <thead>
+            <tr>
+              <th scope="col">Marca e modelo</th>
+              <th scope="col">Ano</th>
+              <th scope="col">Placa</th>
+              <th scope="col">Proprietário</th>
+              <th scope="col">Consulta</th>
+            </tr>
+          </thead>
+          <tbody id="automoveis"></tbody>
+        </table>
+      </div>
+    </main>
+  </body>
 </html>

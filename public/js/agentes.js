@@ -22,11 +22,10 @@ function apresentarAgente(agente) {
   salvar.textContent = agente ? 'Salvar alterações' : 'Cadastrar agente'
 
   for (const campo of ['nome', 'cnpj', 'endereco', 'tipo']) {
-    formulario.elements[campo].value = agente ? agente[campo] : (campo === 'tipo' ? 'empresa' : '')
+    formulario.elements[campo].value = agente ? agente[campo] : campo === 'tipo' ? 'empresa' : ''
     if (agente) {
-      document.querySelector('#dado-' + campo).textContent = campo === 'tipo'
-        ? (agente.tipo === 'banco' ? 'Banco' : 'Empresa')
-        : agente[campo]
+      document.querySelector('#dado-' + campo).textContent =
+        campo === 'tipo' ? (agente.tipo === 'banco' ? 'Banco' : 'Empresa') : agente[campo]
     }
   }
 }
@@ -42,19 +41,29 @@ async function carregarAgente() {
     apresentarAgente(dados)
     mensagem.hidden = true
   } catch {
-    mostrarMensagem('Não foi possível carregar o cadastro. Atualize a página para tentar novamente.', true)
+    mostrarMensagem(
+      'Não foi possível carregar o cadastro. Atualize a página para tentar novamente.',
+      true
+    )
   }
 }
 
 formulario.addEventListener('submit', async evento => {
   evento.preventDefault()
-  if (ocupado) return
+  if (ocupado) {
+    return
+  }
   ocupado = true
   salvar.disabled = true
   cancelar.disabled = true
   mensagem.hidden = true
   const campos = formulario.elements
-  const dados = { nome: campos.nome.value, cnpj: campos.cnpj.value, endereco: campos.endereco.value, tipo: campos.tipo.value }
+  const dados = {
+    nome: campos.nome.value,
+    cnpj: campos.cnpj.value,
+    endereco: campos.endereco.value,
+    tipo: campos.tipo.value
+  }
 
   try {
     const resposta = await fetch(agenteAtual ? '/api/agentes/meu' : '/api/agentes', {
@@ -79,7 +88,9 @@ formulario.addEventListener('submit', async evento => {
 })
 
 document.querySelector('#editar-agente').addEventListener('click', () => {
-  if (ocupado) return
+  if (ocupado) {
+    return
+  }
   painel.hidden = true
   formulario.hidden = false
   mensagem.hidden = true
@@ -87,14 +98,24 @@ document.querySelector('#editar-agente').addEventListener('click', () => {
 })
 
 cancelar.addEventListener('click', () => {
-  if (ocupado) return
+  if (ocupado) {
+    return
+  }
   apresentarAgente(agenteAtual)
   mensagem.hidden = true
 })
 
 excluir.addEventListener('click', async () => {
-  if (ocupado || !agenteAtual) return
-  if (!window.confirm('Excluir o cadastro de ' + agenteAtual.nome + '? Sua conta de acesso será mantida.')) return
+  if (ocupado || !agenteAtual) {
+    return
+  }
+  if (
+    !window.confirm(
+      'Excluir o cadastro de ' + agenteAtual.nome + '? Sua conta de acesso será mantida.'
+    )
+  ) {
+    return
+  }
   ocupado = true
   excluir.disabled = true
 

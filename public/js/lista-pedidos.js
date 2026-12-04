@@ -21,7 +21,9 @@ async function carregarPedidos() {
     }
     for (const pedido of pedidos) {
       const linha = document.createElement('tr')
-      const automovel = pedido.automovel ? pedido.automovel.marca + ' ' + pedido.automovel.modelo + ' — ' + pedido.automovel.placa : 'Automóvel não encontrado'
+      const automovel = pedido.automovel
+        ? pedido.automovel.marca + ' ' + pedido.automovel.modelo + ' — ' + pedido.automovel.placa
+        : 'Automóvel não encontrado'
       const periodo = formatarData(pedido.inicio) + ' a ' + formatarData(pedido.fim)
       for (const valor of [automovel, periodo, pedido.status]) {
         const celula = document.createElement('td')
@@ -39,7 +41,8 @@ async function carregarPedidos() {
     tabela.hidden = false
     mensagem.hidden = true
   } catch {
-    mensagem.textContent = 'Não foi possível carregar os pedidos. Atualize a página para tentar novamente.'
+    mensagem.textContent =
+      'Não foi possível carregar os pedidos. Atualize a página para tentar novamente.'
     mensagem.className = 'mensagem erro'
     mensagem.setAttribute('role', 'alert')
   }

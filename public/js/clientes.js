@@ -39,9 +39,11 @@ function obterDados() {
   return dados
 }
 
-formulario.addEventListener('submit', async (evento) => {
+formulario.addEventListener('submit', async evento => {
   evento.preventDefault()
-  if (botao.disabled) return
+  if (botao.disabled) {
+    return
+  }
 
   botao.disabled = true
   mensagem.hidden = true
@@ -59,7 +61,9 @@ formulario.addEventListener('submit', async (evento) => {
       return
     }
 
-    if (!editando) formulario.reset()
+    if (!editando) {
+      formulario.reset()
+    }
     mostrarMensagem(retorno.mensagem, 'sucesso')
   } catch {
     mostrarMensagem('Não foi possível salvar os dados. Tente novamente.', 'erro')
@@ -71,7 +75,8 @@ formulario.addEventListener('submit', async (evento) => {
 async function carregarEdicao() {
   document.title = 'Editar cliente | Aluguel de automóveis'
   document.querySelector('h1').textContent = 'Editar cliente'
-  document.querySelector('.descricao').textContent = 'Atualize os dados pessoais e os vínculos empregatícios.'
+  document.querySelector('.descricao').textContent =
+    'Atualize os dados pessoais e os vínculos empregatícios.'
   botao.textContent = 'Salvar alterações'
   document.querySelector('#cancelar').href = '/clientes/' + encodeURIComponent(id)
   formulario.hidden = true
@@ -102,8 +107,13 @@ async function carregarEdicao() {
     formulario.hidden = false
     botao.disabled = false
   } catch {
-    mostrarMensagem('Não foi possível carregar o cliente. Atualize a página para tentar novamente.', 'erro')
+    mostrarMensagem(
+      'Não foi possível carregar o cliente. Atualize a página para tentar novamente.',
+      'erro'
+    )
   }
 }
 
-if (editando) carregarEdicao()
+if (editando) {
+  carregarEdicao()
+}

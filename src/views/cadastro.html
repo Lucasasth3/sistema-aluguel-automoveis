@@ -1,45 +1,67 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Criar conta | Aluguel de automóveis</title>
-  <link rel="stylesheet" href="/css/style.css">
-  <script src="/js/autenticacao.js" defer></script>
-</head>
-<body>
-  <header class="cabecalho"><span class="marca" aria-hidden="true">A</span><a href="/">Aluguel de automóveis</a></header>
-  <main class="acesso">
-    <a class="voltar" href="/">Voltar ao início</a>
-    <h1>Criar conta</h1>
-    <p id="mensagem" class="mensagem" role="status" hidden></p>
-    <noscript>Ative o JavaScript para acessar o sistema.</noscript>
-    <form id="acesso" class="formulario" data-operacao="cadastro">
-      <fieldset>
-        <legend>Dados de acesso</legend>
-        <div class="campos">
-          <div class="campo campo-inteiro">
-            <label for="nome">Nome</label><input id="nome" name="nome" autocomplete="name" maxlength="120" required>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Criar conta | Aluguel de automóveis</title>
+    <link rel="stylesheet" href="/css/style.css" />
+    <script src="/js/autenticacao.js" defer></script>
+  </head>
+  <body>
+    <header class="cabecalho">
+      <span class="marca" aria-hidden="true">A</span>
+      <a href="/">Aluguel de automóveis</a>
+    </header>
+    <main class="acesso">
+      <a class="voltar" href="/">Voltar ao início</a>
+      <h1>Criar conta</h1>
+      <p id="mensagem" class="mensagem" role="status" hidden></p>
+      <noscript>Ative o JavaScript para acessar o sistema.</noscript>
+      <form id="acesso" class="formulario" data-operacao="cadastro">
+        <fieldset>
+          <legend>Dados de acesso</legend>
+          <div class="campos">
+            <div class="campo campo-inteiro">
+              <label for="nome">Nome</label>
+              <input id="nome" name="nome" autocomplete="name" maxlength="120" required />
+            </div>
+            <div class="campo campo-inteiro">
+              <label for="email">E-mail</label>
+              <input
+                id="email"
+                name="email"
+                type="email"
+                autocomplete="username"
+                maxlength="254"
+                required
+              />
+            </div>
+            <div class="campo campo-inteiro">
+              <label for="senha">Senha</label>
+              <input
+                id="senha"
+                name="senha"
+                type="password"
+                autocomplete="new-password"
+                minlength="8"
+                maxlength="128"
+                required
+              />
+            </div>
+            <div class="campo campo-inteiro">
+              <label for="perfil">Perfil</label>
+              <select id="perfil" name="perfil" required>
+                <option value="cliente">Cliente</option>
+                <option value="agente">Agente de empresa ou banco</option>
+              </select>
+            </div>
           </div>
-          <div class="campo campo-inteiro">
-            <label for="email">E-mail</label>
-            <input id="email" name="email" type="email" autocomplete="username" maxlength="254" required>
-          </div>
-          <div class="campo campo-inteiro">
-            <label for="senha">Senha</label>
-            <input id="senha" name="senha" type="password" autocomplete="new-password" minlength="8" maxlength="128" required>
-          </div>
-          <div class="campo campo-inteiro">
-            <label for="perfil">Perfil</label>
-            <select id="perfil" name="perfil" required>
-              <option value="cliente">Cliente</option>
-              <option value="agente">Agente de empresa ou banco</option>
-            </select>
-          </div>
+        </fieldset>
+        <div class="acoes">
+          <button class="botao" type="submit">Criar conta</button>
+          <a class="voltar" href="/entrar">Já tenho conta</a>
         </div>
-      </fieldset>
-      <div class="acoes"><button class="botao" type="submit">Criar conta</button><a class="voltar" href="/entrar">Já tenho conta</a></div>
-    </form>
-  </main>
-</body>
+      </form>
+    </main>
+  </body>
 </html>

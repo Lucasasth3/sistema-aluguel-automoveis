@@ -18,9 +18,13 @@ async function carregarPedidos() {
   mensagem.setAttribute('role', 'status')
   mensagem.hidden = false
   try {
-    const resposta = await fetch(minhas ? '/api/avaliacoes/meus-pedidos' : '/api/avaliacoes/pedidos')
+    const resposta = await fetch(
+      minhas ? '/api/avaliacoes/meus-pedidos' : '/api/avaliacoes/pedidos'
+    )
     const pedidos = await resposta.json()
-    if (consulta !== consultaAtual) return
+    if (consulta !== consultaAtual) {
+      return
+    }
     if (!resposta.ok) {
       mensagem.textContent = pedidos.erros.join(' ')
       mensagem.className = 'mensagem erro'
@@ -28,14 +32,24 @@ async function carregarPedidos() {
       return
     }
     if (pedidos.length === 0) {
-      mensagem.textContent = minhas ? 'Você ainda não registrou avaliações.' : 'Nenhum pedido aguardando análise.'
+      mensagem.textContent = minhas
+        ? 'Você ainda não registrou avaliações.'
+        : 'Nenhum pedido aguardando análise.'
       return
     }
     for (const pedido of pedidos) {
       const linha = document.createElement('tr')
-      const automovel = pedido.automovel ? pedido.automovel.marca + ' ' + pedido.automovel.modelo + ' — ' + pedido.automovel.placa : 'Automóvel não encontrado'
+      const automovel = pedido.automovel
+        ? pedido.automovel.marca + ' ' + pedido.automovel.modelo + ' — ' + pedido.automovel.placa
+        : 'Automóvel não encontrado'
       const periodo = formatarData(pedido.inicio) + ' a ' + formatarData(pedido.fim)
-      for (const valor of [pedido.cliente?.nome || 'Cliente não encontrado', automovel, periodo, new Date(pedido.criadoEm).toLocaleString('pt-BR'), pedido.status]) {
+      for (const valor of [
+        pedido.cliente?.nome || 'Cliente não encontrado',
+        automovel,
+        periodo,
+        new Date(pedido.criadoEm).toLocaleString('pt-BR'),
+        pedido.status
+      ]) {
         const celula = document.createElement('td')
         celula.textContent = valor
         linha.append(celula)
@@ -51,8 +65,11 @@ async function carregarPedidos() {
     tabela.hidden = false
     mensagem.hidden = true
   } catch {
-    if (consulta !== consultaAtual) return
-    mensagem.textContent = 'Não foi possível consultar os pedidos. Atualize a página para tentar novamente.'
+    if (consulta !== consultaAtual) {
+      return
+    }
+    mensagem.textContent =
+      'Não foi possível consultar os pedidos. Atualize a página para tentar novamente.'
     mensagem.className = 'mensagem erro'
     mensagem.setAttribute('role', 'alert')
   }

@@ -1,32 +1,64 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Contrato de crédito | Aluguel de automóveis</title>
-  <link rel="stylesheet" href="/css/style.css">
-  <script src="/js/detalhes-credito.js" defer></script>
-</head>
-<body>
-  <header class="cabecalho"><span class="marca" aria-hidden="true">A</span><a href="/">Aluguel de automóveis</a></header>
-  <main>
-    <a class="voltar" href="/creditos">Voltar aos contratos</a>
-    <h1>Contrato de crédito</h1>
-    <p id="mensagem" role="status">Carregando contrato...</p>
-    <noscript>Ative o JavaScript para consultar o contrato.</noscript>
-    <section id="detalhes" class="painel" aria-label="Dados do contrato" hidden>
-      <dl class="dados-cliente">
-        <div><dt>Banco responsável</dt><dd id="banco"></dd></div>
-        <div><dt>Cliente do pedido</dt><dd id="cliente"></dd></div>
-        <div><dt>Automóvel</dt><dd id="automovel"></dd></div>
-        <div><dt>Período do aluguel</dt><dd id="periodo"></dd></div>
-        <div><dt>Status do pedido</dt><dd id="status-pedido"></dd></div>
-        <div><dt>Valor financiado</dt><dd id="valor"></dd></div>
-        <div><dt>Prazo</dt><dd id="prazo"></dd></div>
-        <div><dt>Situação do crédito</dt><dd id="situacao"></dd></div>
-      </dl>
-      <p class="acoes"><a id="editar-credito" class="botao">Editar contrato</a><button id="excluir-credito" class="botao botao-excluir" type="button">Excluir contrato</button></p>
-    </section>
-  </main>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contrato de crédito | Aluguel de automóveis</title>
+    <link rel="stylesheet" href="/css/style.css" />
+    <script src="/js/detalhes-credito.js" defer></script>
+  </head>
+  <body>
+    <header class="cabecalho">
+      <span class="marca" aria-hidden="true">A</span>
+      <a href="/">Aluguel de automóveis</a>
+    </header>
+    <main>
+      <a class="voltar" href="/creditos">Voltar aos contratos</a>
+      <h1>Contrato de crédito</h1>
+      <p id="mensagem" role="status">Carregando contrato...</p>
+      <noscript>Ative o JavaScript para consultar o contrato.</noscript>
+      <section id="detalhes" class="painel" aria-label="Dados do contrato" hidden>
+        <dl class="dados-cliente">
+          <div>
+            <dt>Banco responsável</dt>
+            <dd id="banco"></dd>
+          </div>
+          <div>
+            <dt>Cliente do pedido</dt>
+            <dd id="cliente"></dd>
+          </div>
+          <div>
+            <dt>Automóvel</dt>
+            <dd id="automovel"></dd>
+          </div>
+          <div>
+            <dt>Período do aluguel</dt>
+            <dd id="periodo"></dd>
+          </div>
+          <div>
+            <dt>Status do pedido</dt>
+            <dd id="status-pedido"></dd>
+          </div>
+          <div>
+            <dt>Valor financiado</dt>
+            <dd id="valor"></dd>
+          </div>
+          <div>
+            <dt>Prazo</dt>
+            <dd id="prazo"></dd>
+          </div>
+          <div>
+            <dt>Situação do crédito</dt>
+            <dd id="situacao"></dd>
+          </div>
+        </dl>
+        <p class="acoes">
+          <a id="editar-credito" class="botao">Editar contrato</a>
+          <button id="excluir-credito" class="botao botao-excluir" type="button">
+            Excluir contrato
+          </button>
+        </p>
+      </section>
+    </main>
+  </body>
 </html>

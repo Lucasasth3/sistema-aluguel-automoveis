@@ -1,8 +1,14 @@
 import { Router } from 'express'
 import { exigirAcesso } from '../middlewares/autenticacao.js'
 import {
-  mostrarFormulario, cadastrarCliente, mostrarLista,
-  mostrarDetalhes, listarClientes, consultarCliente, atualizarCliente, excluirCliente
+  mostrarFormulario,
+  cadastrarCliente,
+  mostrarLista,
+  mostrarDetalhes,
+  listarClientes,
+  consultarCliente,
+  atualizarCliente,
+  excluirCliente
 } from '../controllers/clientes.js'
 
 const router = Router()

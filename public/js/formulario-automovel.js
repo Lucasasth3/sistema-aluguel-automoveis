@@ -61,15 +61,21 @@ async function carregarFormulario() {
 
 formulario.addEventListener('submit', async evento => {
   evento.preventDefault()
-  if (botao.disabled) return
+  if (botao.disabled) {
+    return
+  }
   botao.disabled = true
   mensagem.hidden = true
   const campos = formulario.elements
   const [proprietarioModelo, proprietario] = campos.proprietario.value.split(':')
   const dados = {
-    marca: campos.marca.value, modelo: campos.modelo.value, ano: Number(campos.ano.value),
-    placa: campos.placa.value, matricula: campos.matricula.value,
-    proprietarioModelo, proprietario
+    marca: campos.marca.value,
+    modelo: campos.modelo.value,
+    ano: Number(campos.ano.value),
+    placa: campos.placa.value,
+    matricula: campos.matricula.value,
+    proprietarioModelo,
+    proprietario
   }
   try {
     const resposta = await fetch(destino, {

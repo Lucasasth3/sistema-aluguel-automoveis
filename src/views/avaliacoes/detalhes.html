@@ -1,65 +1,126 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Avaliação financeira | Aluguel de automóveis</title>
-  <link rel="stylesheet" href="/css/style.css">
-  <script src="/js/avaliacao-pedido.js" defer></script>
-</head>
-<body>
-  <header class="cabecalho"><span class="marca" aria-hidden="true">A</span><a href="/">Aluguel de automóveis</a></header>
-  <main>
-    <a class="voltar" href="/avaliacoes">Voltar aos pedidos</a>
-    <h1>Avaliação financeira</h1>
-    <p id="mensagem" role="status">Carregando pedido...</p>
-    <noscript>Ative o JavaScript para consultar e avaliar o pedido.</noscript>
-    <div id="conteudo" hidden>
-      <section class="painel" aria-labelledby="pedido-titulo">
-        <h2 id="pedido-titulo">Pedido de aluguel</h2>
-        <dl class="dados-cliente">
-          <div><dt>Automóvel</dt><dd id="automovel"></dd></div>
-          <div><dt>Período</dt><dd id="periodo"></dd></div>
-          <div><dt>Criado em</dt><dd id="criado-em"></dd></div>
-          <div><dt>Status</dt><dd id="status"></dd></div>
-        </dl>
-      </section>
-      <section class="painel" aria-labelledby="cliente-titulo">
-        <h2 id="cliente-titulo">Dados do cliente</h2>
-        <dl class="dados-cliente">
-          <div><dt>Nome</dt><dd id="cliente-nome"></dd></div>
-          <div><dt>CPF</dt><dd id="cliente-cpf"></dd></div>
-          <div><dt>RG</dt><dd id="cliente-rg"></dd></div>
-          <div><dt>Endereço</dt><dd id="cliente-endereco"></dd></div>
-          <div><dt>Profissão</dt><dd id="cliente-profissao"></dd></div>
-        </dl>
-        <h3>Empregadores e rendimentos</h3>
-        <div id="vinculos"></div>
-      </section>
-      <form id="formulario-avaliacao" class="formulario cadastro" hidden>
-        <fieldset>
-          <legend>Registrar avaliação</legend>
-          <div class="campos">
-            <div class="campo campo-inteiro">
-              <label for="parecer">Parecer</label>
-              <select id="parecer" name="parecer" required><option value="">Selecione o parecer</option><option value="Aprovado">Aprovado</option><option value="Reprovado">Reprovado</option></select>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Avaliação financeira | Aluguel de automóveis</title>
+    <link rel="stylesheet" href="/css/style.css" />
+    <script src="/js/avaliacao-pedido.js" defer></script>
+  </head>
+  <body>
+    <header class="cabecalho">
+      <span class="marca" aria-hidden="true">A</span>
+      <a href="/">Aluguel de automóveis</a>
+    </header>
+    <main>
+      <a class="voltar" href="/avaliacoes">Voltar aos pedidos</a>
+      <h1>Avaliação financeira</h1>
+      <p id="mensagem" role="status">Carregando pedido...</p>
+      <noscript>Ative o JavaScript para consultar e avaliar o pedido.</noscript>
+      <div id="conteudo" hidden>
+        <section class="painel" aria-labelledby="pedido-titulo">
+          <h2 id="pedido-titulo">Pedido de aluguel</h2>
+          <dl class="dados-cliente">
+            <div>
+              <dt>Automóvel</dt>
+              <dd id="automovel"></dd>
             </div>
-            <div class="campo campo-inteiro"><label for="justificativa">Justificativa</label><textarea id="justificativa" name="justificativa" rows="5" maxlength="2000" required></textarea></div>
-          </div>
-        </fieldset>
-        <button id="salvar-avaliacao" class="botao" type="submit" disabled>Registrar avaliação</button>
-      </form>
-      <section id="avaliacao-registrada" class="painel" aria-labelledby="avaliacao-titulo" hidden>
-        <h2 id="avaliacao-titulo">Avaliação registrada</h2>
-        <dl class="dados-cliente">
-          <div><dt>Agente responsável</dt><dd id="avaliacao-agente"></dd></div>
-          <div><dt>Data da análise</dt><dd id="avaliacao-data"></dd></div>
-          <div><dt>Parecer</dt><dd id="avaliacao-parecer"></dd></div>
-          <div><dt>Justificativa</dt><dd id="avaliacao-justificativa"></dd></div>
-        </dl>
-      </section>
-      <p><button id="executar-contrato" class="botao" type="button" hidden disabled>Confirmar execução do contrato</button></p>
-    </div>
-  </main>
-</body>
+            <div>
+              <dt>Período</dt>
+              <dd id="periodo"></dd>
+            </div>
+            <div>
+              <dt>Criado em</dt>
+              <dd id="criado-em"></dd>
+            </div>
+            <div>
+              <dt>Status</dt>
+              <dd id="status"></dd>
+            </div>
+          </dl>
+        </section>
+        <section class="painel" aria-labelledby="cliente-titulo">
+          <h2 id="cliente-titulo">Dados do cliente</h2>
+          <dl class="dados-cliente">
+            <div>
+              <dt>Nome</dt>
+              <dd id="cliente-nome"></dd>
+            </div>
+            <div>
+              <dt>CPF</dt>
+              <dd id="cliente-cpf"></dd>
+            </div>
+            <div>
+              <dt>RG</dt>
+              <dd id="cliente-rg"></dd>
+            </div>
+            <div>
+              <dt>Endereço</dt>
+              <dd id="cliente-endereco"></dd>
+            </div>
+            <div>
+              <dt>Profissão</dt>
+              <dd id="cliente-profissao"></dd>
+            </div>
+          </dl>
+          <h3>Empregadores e rendimentos</h3>
+          <div id="vinculos"></div>
+        </section>
+        <form id="formulario-avaliacao" class="formulario cadastro" hidden>
+          <fieldset>
+            <legend>Registrar avaliação</legend>
+            <div class="campos">
+              <div class="campo campo-inteiro">
+                <label for="parecer">Parecer</label>
+                <select id="parecer" name="parecer" required>
+                  <option value="">Selecione o parecer</option>
+                  <option value="Aprovado">Aprovado</option>
+                  <option value="Reprovado">Reprovado</option>
+                </select>
+              </div>
+              <div class="campo campo-inteiro">
+                <label for="justificativa">Justificativa</label>
+                <textarea
+                  id="justificativa"
+                  name="justificativa"
+                  rows="5"
+                  maxlength="2000"
+                  required
+                ></textarea>
+              </div>
+            </div>
+          </fieldset>
+          <button id="salvar-avaliacao" class="botao" type="submit" disabled>
+            Registrar avaliação
+          </button>
+        </form>
+        <section id="avaliacao-registrada" class="painel" aria-labelledby="avaliacao-titulo" hidden>
+          <h2 id="avaliacao-titulo">Avaliação registrada</h2>
+          <dl class="dados-cliente">
+            <div>
+              <dt>Agente responsável</dt>
+              <dd id="avaliacao-agente"></dd>
+            </div>
+            <div>
+              <dt>Data da análise</dt>
+              <dd id="avaliacao-data"></dd>
+            </div>
+            <div>
+              <dt>Parecer</dt>
+              <dd id="avaliacao-parecer"></dd>
+            </div>
+            <div>
+              <dt>Justificativa</dt>
+              <dd id="avaliacao-justificativa"></dd>
+            </div>
+          </dl>
+        </section>
+        <p>
+          <button id="executar-contrato" class="botao" type="button" hidden disabled>
+            Confirmar execução do contrato
+          </button>
+        </p>
+      </div>
+    </main>
+  </body>
 </html>

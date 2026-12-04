@@ -12,21 +12,32 @@ function mostrarErro(texto) {
 
 async function carregarAutomovel() {
   try {
-    const [resposta, sessao] = await Promise.all([fetch('/api/automoveis/' + encodeURIComponent(id)), fetch('/api/sessao')])
+    const [resposta, sessao] = await Promise.all([
+      fetch('/api/automoveis/' + encodeURIComponent(id)),
+      fetch('/api/sessao')
+    ])
     const automovel = await resposta.json()
     const acesso = await sessao.json()
     if (!resposta.ok || !sessao.ok) {
-      mostrarErro(automovel.erros ? automovel.erros.join(' ') : 'Não foi possível consultar sua sessão.')
+      mostrarErro(
+        automovel.erros ? automovel.erros.join(' ') : 'Não foi possível consultar sua sessão.'
+      )
       return
     }
     for (const campo of ['marca', 'modelo', 'ano', 'placa', 'matricula']) {
       document.getElementById(campo).textContent = automovel[campo]
     }
-    const tipo = automovel.proprietarioModelo === 'Cliente' ? 'Cliente' : (automovel.proprietario?.tipo === 'banco' ? 'Banco' : 'Empresa')
+    const tipo =
+      automovel.proprietarioModelo === 'Cliente'
+        ? 'Cliente'
+        : automovel.proprietario?.tipo === 'banco'
+          ? 'Banco'
+          : 'Empresa'
     document.querySelector('#proprietario').textContent = automovel.proprietario
       ? automovel.proprietario.nome + ' — ' + tipo
       : 'Proprietário não encontrado'
-    document.querySelector('#editar-automovel').href = '/automoveis/' + encodeURIComponent(id) + '/editar'
+    document.querySelector('#editar-automovel').href =
+      '/automoveis/' + encodeURIComponent(id) + '/editar'
     document.querySelector('#acoes-agente').hidden = acesso.usuario?.perfil !== 'agente'
     mensagem.hidden = true
     detalhes.hidden = false
@@ -36,9 +47,13 @@ async function carregarAutomovel() {
 }
 
 excluir.addEventListener('click', async () => {
-  if (excluir.disabled) return
+  if (excluir.disabled) {
+    return
+  }
   const placa = document.getElementById('placa').textContent
-  if (!window.confirm('Excluir o automóvel ' + placa + '? Esta ação não pode ser desfeita.')) return
+  if (!window.confirm('Excluir o automóvel ' + placa + '? Esta ação não pode ser desfeita.')) {
+    return
+  }
   excluir.disabled = true
   try {
     const resposta = await fetch('/api/automoveis/' + encodeURIComponent(id), { method: 'DELETE' })

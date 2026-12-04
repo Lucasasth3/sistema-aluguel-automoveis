@@ -277,7 +277,7 @@ Os documentos fictícios acima servem apenas para demonstração: a aplicação 
 
 Durante o desenvolvimento foram executadas verificações HTTP e de persistência em banco isolado para os cadastros, permissões, pedidos, avaliação, execução e crédito. Os scripts de interface também foram verificados com simulação do DOM. Esses scripts de verificação não fazem parte do repositório; não há comando `npm test` configurado nem relatório de cobertura.
 
-O roteiro da seção Demonstração permite repetir os fluxos manualmente. A revisão visual final em navegador real e em diferentes tamanhos de tela ainda deve ser realizada antes da entrega.
+O roteiro da seção Demonstração permite repetir os fluxos manualmente. As telas de execução e de crédito foram conferidas no Chrome em emulação móvel de 412 × 922, incluindo o cadastro de um financiamento fictício. A tela e o botão de cancelamento foram conferidos visualmente; a confirmação final desse cancelamento ainda precisa ser repetida manualmente. Esses testes de emulação não substituem uma verificação em aparelho físico.
 
 Limitações conhecidas:
 

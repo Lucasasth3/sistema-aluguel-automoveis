@@ -7,7 +7,9 @@ async function carregarClientes() {
     const resposta = await fetch('/api/clientes')
     const clientes = await resposta.json()
 
-    if (!resposta.ok) throw new Error(clientes.erros.join(' '))
+    if (!resposta.ok) {
+      throw new Error(clientes.erros.join(' '))
+    }
 
     if (clientes.length === 0) {
       mensagem.textContent = 'Nenhum cliente cadastrado.'
@@ -36,9 +38,10 @@ async function carregarClientes() {
     mensagem.hidden = true
     tabela.hidden = false
   } catch (erro) {
-    mensagem.textContent = erro.message === 'Failed to fetch'
-      ? 'Não foi possível conectar ao servidor. Atualize a página para tentar novamente.'
-      : 'Não foi possível carregar os clientes. Atualize a página para tentar novamente.'
+    mensagem.textContent =
+      erro.message === 'Failed to fetch'
+        ? 'Não foi possível conectar ao servidor. Atualize a página para tentar novamente.'
+        : 'Não foi possível carregar os clientes. Atualize a página para tentar novamente.'
     mensagem.className = 'mensagem erro'
     mensagem.setAttribute('role', 'alert')
   }

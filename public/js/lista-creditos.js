@@ -19,8 +19,16 @@ async function carregarCreditos() {
     for (const credito of creditos) {
       const linha = document.createElement('tr')
       const automovel = credito.pedido?.automovel
-      const veiculo = automovel ? automovel.marca + ' ' + automovel.modelo + ' — ' + automovel.placa : 'Automóvel não encontrado'
-      for (const valor of [credito.pedido?.cliente?.nome || 'Cliente não encontrado', veiculo, moeda.format(credito.valorFinanciado), credito.prazoMeses + ' meses', credito.situacao]) {
+      const veiculo = automovel
+        ? automovel.marca + ' ' + automovel.modelo + ' — ' + automovel.placa
+        : 'Automóvel não encontrado'
+      for (const valor of [
+        credito.pedido?.cliente?.nome || 'Cliente não encontrado',
+        veiculo,
+        moeda.format(credito.valorFinanciado),
+        credito.prazoMeses + ' meses',
+        credito.situacao
+      ]) {
         const celula = document.createElement('td')
         celula.textContent = valor
         linha.append(celula)
@@ -36,7 +44,8 @@ async function carregarCreditos() {
     tabela.hidden = false
     mensagem.hidden = true
   } catch {
-    mensagem.textContent = 'Não foi possível consultar os contratos. Atualize a página para tentar novamente.'
+    mensagem.textContent =
+      'Não foi possível consultar os contratos. Atualize a página para tentar novamente.'
     mensagem.className = 'mensagem erro'
     mensagem.setAttribute('role', 'alert')
   }

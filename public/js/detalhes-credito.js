@@ -22,14 +22,22 @@ async function carregarCredito() {
     const pedido = credito.pedido
     const veiculo = pedido?.automovel
     document.querySelector('#banco').textContent = credito.banco?.nome || 'Banco não encontrado'
-    document.querySelector('#cliente').textContent = pedido?.cliente?.nome || 'Cliente não encontrado'
-    document.querySelector('#automovel').textContent = veiculo ? veiculo.marca + ' ' + veiculo.modelo + ' — ' + veiculo.placa : 'Automóvel não encontrado'
-    document.querySelector('#periodo').textContent = pedido ? pedido.inicio.slice(0, 10).split('-').reverse().join('/') + ' a ' + pedido.fim.slice(0, 10).split('-').reverse().join('/') : 'Pedido não encontrado'
+    document.querySelector('#cliente').textContent =
+      pedido?.cliente?.nome || 'Cliente não encontrado'
+    document.querySelector('#automovel').textContent = veiculo
+      ? veiculo.marca + ' ' + veiculo.modelo + ' — ' + veiculo.placa
+      : 'Automóvel não encontrado'
+    document.querySelector('#periodo').textContent = pedido
+      ? pedido.inicio.slice(0, 10).split('-').reverse().join('/') +
+        ' a ' +
+        pedido.fim.slice(0, 10).split('-').reverse().join('/')
+      : 'Pedido não encontrado'
     document.querySelector('#status-pedido').textContent = pedido?.status || 'Pedido não encontrado'
     document.querySelector('#valor').textContent = moeda.format(credito.valorFinanciado)
     document.querySelector('#prazo').textContent = credito.prazoMeses + ' meses'
     document.querySelector('#situacao').textContent = credito.situacao
-    document.querySelector('#editar-credito').href = '/creditos/' + encodeURIComponent(id) + '/editar'
+    document.querySelector('#editar-credito').href =
+      '/creditos/' + encodeURIComponent(id) + '/editar'
     detalhes.hidden = false
     mensagem.hidden = true
   } catch {
@@ -38,8 +46,12 @@ async function carregarCredito() {
 }
 
 excluir.addEventListener('click', async () => {
-  if (excluir.disabled) return
-  if (!window.confirm('Excluir este contrato de crédito? O pedido de aluguel será mantido.')) return
+  if (excluir.disabled) {
+    return
+  }
+  if (!window.confirm('Excluir este contrato de crédito? O pedido de aluguel será mantido.')) {
+    return
+  }
   excluir.disabled = true
   try {
     const resposta = await fetch('/api/creditos/' + encodeURIComponent(id), { method: 'DELETE' })

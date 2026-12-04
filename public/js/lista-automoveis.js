@@ -8,7 +8,9 @@ async function carregarAutomoveis() {
     const automoveis = await resposta.json()
     const acesso = await sessao.json()
     if (!resposta.ok || !sessao.ok) {
-      mensagem.textContent = automoveis.erros ? automoveis.erros.join(' ') : 'Não foi possível consultar sua sessão.'
+      mensagem.textContent = automoveis.erros
+        ? automoveis.erros.join(' ')
+        : 'Não foi possível consultar sua sessão.'
       mensagem.setAttribute('role', 'alert')
       return
     }
@@ -21,7 +23,12 @@ async function carregarAutomoveis() {
 
     for (const automovel of automoveis) {
       const linha = document.createElement('tr')
-      for (const valor of [automovel.marca + ' ' + automovel.modelo, automovel.ano, automovel.placa, automovel.proprietario?.nome || 'Proprietário não encontrado']) {
+      for (const valor of [
+        automovel.marca + ' ' + automovel.modelo,
+        automovel.ano,
+        automovel.placa,
+        automovel.proprietario?.nome || 'Proprietário não encontrado'
+      ]) {
         const celula = document.createElement('td')
         celula.textContent = valor
         linha.append(celula)
@@ -38,7 +45,8 @@ async function carregarAutomoveis() {
     mensagem.hidden = true
     tabela.hidden = false
   } catch {
-    mensagem.textContent = 'Não foi possível carregar os automóveis. Atualize a página para tentar novamente.'
+    mensagem.textContent =
+      'Não foi possível carregar os automóveis. Atualize a página para tentar novamente.'
     mensagem.className = 'mensagem erro'
     mensagem.setAttribute('role', 'alert')
   }

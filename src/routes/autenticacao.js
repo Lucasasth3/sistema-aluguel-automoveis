@@ -1,5 +1,12 @@
 import { Router } from 'express'
-import { mostrarEntrada, mostrarCadastro, cadastrarUsuario, entrar, consultarSessao, sair } from '../controllers/autenticacao.js'
+import {
+  mostrarEntrada,
+  mostrarCadastro,
+  cadastrarUsuario,
+  entrar,
+  consultarSessao,
+  sair
+} from '../controllers/autenticacao.js'
 
 const router = Router()
 

@@ -14,11 +14,21 @@ const automovelSchema = new mongoose.Schema({
     required: [true, 'Informe a placa.'],
     maxlength: 10,
     unique: true,
-    set: valor => typeof valor === 'string' ? valor.replace(/[-\s]/g, '').toUpperCase() : valor
+    set: valor => (typeof valor === 'string' ? valor.replace(/[-\s]/g, '').toUpperCase() : valor)
   },
-  matricula: { type: String, required: [true, 'Informe a matrícula ou identificador.'], trim: true, maxlength: 80, unique: true },
+  matricula: {
+    type: String,
+    required: [true, 'Informe a matrícula ou identificador.'],
+    trim: true,
+    maxlength: 80,
+    unique: true
+  },
   proprietarioModelo: { type: String, required: true, enum: ['Cliente', 'Agente'] },
-  proprietario: { type: mongoose.Schema.Types.ObjectId, required: true, refPath: 'proprietarioModelo' }
+  proprietario: {
+    type: mongoose.Schema.Types.ObjectId,
+    required: true,
+    refPath: 'proprietarioModelo'
+  }
 })
 
 export default mongoose.model('Automovel', automovelSchema)

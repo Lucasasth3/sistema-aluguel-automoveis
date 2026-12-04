@@ -7,7 +7,9 @@ import Pedido from '../models/pedido.js'
 const formulario = fileURLToPath(new URL('../views/clientes/novo.html', import.meta.url))
 
 function prepararVinculos(vinculos = []) {
-  if (!Array.isArray(vinculos)) return null
+  if (!Array.isArray(vinculos)) {
+    return null
+  }
 
   const preenchidos = []
 
@@ -34,7 +36,9 @@ export function mostrarFormulario(_req, res) {
 
 function obterDados(corpo = {}) {
   const vinculos = prepararVinculos(corpo.vinculosEmpregaticios)
-  if (vinculos === null) return null
+  if (vinculos === null) {
+    return null
+  }
 
   return {
     nome: corpo.nome,
@@ -48,18 +52,23 @@ function obterDados(corpo = {}) {
 
 function responderErroAoSalvar(erro, res) {
   if (erro.code === 11000) {
-    return res.status(409).json({ erros: ['Sua conta já possui um cadastro de cliente. Consulte ou edite seus dados.'] })
+    return res.status(409).json({
+      erros: ['Sua conta já possui um cadastro de cliente. Consulte ou edite seus dados.']
+    })
   }
 
   if (erro.name === 'ValidationError') {
     const mensagens = []
 
     for (const erroCampo of Object.values(erro.errors)) {
-      const mensagem = erroCampo.name === 'CastError'
-        ? 'Confira o formato dos dados informados.'
-        : erroCampo.message
+      const mensagem =
+        erroCampo.name === 'CastError'
+          ? 'Confira o formato dos dados informados.'
+          : erroCampo.message
 
-      if (!mensagens.includes(mensagem)) mensagens.push(mensagem)
+      if (!mensagens.includes(mensagem)) {
+        mensagens.push(mensagem)
+      }
     }
 
     return res.status(400).json({ erros: mensagens })
@@ -76,7 +85,9 @@ export async function cadastrarCliente(req, res) {
   }
 
   try {
-    if (req.session.usuario.perfil === 'cliente') dados.usuario = req.session.usuario.id
+    if (req.session.usuario.perfil === 'cliente') {
+      dados.usuario = req.session.usuario.id
+    }
     await Cliente.init()
     await Cliente.create(dados)
     res.status(201).json({ mensagem: 'Cliente cadastrado com sucesso.' })
@@ -121,7 +132,10 @@ export function mostrarDetalhes(_req, res) {
 
 export async function listarClientes(req, res) {
   try {
-    const clientes = await Cliente.find(filtroCliente(req)).select('nome cpf profissao').sort({ nome: 1 }).lean()
+    const clientes = await Cliente.find(filtroCliente(req))
+      .select('nome cpf profissao')
+      .sort({ nome: 1 })
+      .lean()
     res.json(clientes)
   } catch {
     res.status(500).json({ erros: ['Não foi possível consultar os clientes. Tente novamente.'] })
@@ -159,10 +173,16 @@ export async function excluirCliente(req, res) {
     }
 
     if (await Automovel.exists({ proprietarioModelo: 'Cliente', proprietario: cliente._id })) {
-      return res.status(409).json({ erros: ['Este cliente possui automóveis. Altere o proprietário ou exclua os veículos antes de excluir o cliente.'] })
+      return res.status(409).json({
+        erros: [
+          'Este cliente possui automóveis. Altere o proprietário ou exclua os veículos antes de excluir o cliente.'
+        ]
+      })
     }
     if (await Pedido.exists({ cliente: cliente._id })) {
-      return res.status(409).json({ erros: ['Este cliente possui pedidos de aluguel e não pode ser excluído.'] })
+      return res
+        .status(409)
+        .json({ erros: ['Este cliente possui pedidos de aluguel e não pode ser excluído.'] })
     }
     await cliente.deleteOne()
     res.json({ mensagem: 'Cliente excluído com sucesso.' })
@@ -173,7 +193,11 @@ export async function excluirCliente(req, res) {
 
 function filtroCliente(req) {
   const filtro = {}
-  if (req.params.id) filtro._id = req.params.id
-  if (req.session.usuario.perfil === 'cliente') filtro.usuario = req.session.usuario.id
+  if (req.params.id) {
+    filtro._id = req.params.id
+  }
+  if (req.session.usuario.perfil === 'cliente') {
+    filtro.usuario = req.session.usuario.id
+  }
   return filtro
 }

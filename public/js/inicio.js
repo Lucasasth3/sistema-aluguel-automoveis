@@ -3,10 +3,14 @@ const acesso = document.querySelector('#acesso-usuario')
 async function carregarSessao() {
   try {
     const resposta = await fetch('/api/sessao')
-    if (!resposta.ok) throw new Error()
+    if (!resposta.ok) {
+      throw new Error()
+    }
     const { usuario } = await resposta.json()
 
-    if (!usuario) return
+    if (!usuario) {
+      return
+    }
 
     acesso.replaceChildren()
     const nome = document.createElement('span')
@@ -19,11 +23,14 @@ async function carregarSessao() {
       sair.disabled = true
       try {
         const resposta = await fetch('/api/sair', { method: 'POST' })
-        if (!resposta.ok) throw new Error()
+        if (!resposta.ok) {
+          throw new Error()
+        }
         window.location.assign('/entrar')
       } catch {
         sair.disabled = false
-        document.querySelector('#erro-sessao').textContent = 'Não foi possível sair. Tente novamente.'
+        document.querySelector('#erro-sessao').textContent =
+          'Não foi possível sair. Tente novamente.'
       }
     })
 
@@ -40,11 +47,13 @@ async function carregarSessao() {
 
     if (usuario.perfil === 'cliente') {
       document.querySelector('#aviso-titulo').textContent = 'Meus dados'
-      document.querySelector('#descricao-clientes').textContent = 'Cadastre ou atualize os dados usados nos seus pedidos de aluguel.'
+      document.querySelector('#descricao-clientes').textContent =
+        'Cadastre ou atualize os dados usados nos seus pedidos de aluguel.'
       document.querySelector('#consultar-clientes').textContent = 'Consultar meus dados'
     }
   } catch {
-    document.querySelector('#erro-sessao').textContent = 'Não foi possível consultar sua sessão. Atualize a página.'
+    document.querySelector('#erro-sessao').textContent =
+      'Não foi possível consultar sua sessão. Atualize a página.'
   }
 }
 

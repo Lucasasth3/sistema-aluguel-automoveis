@@ -1,52 +1,57 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Aluguel de automóveis</title>
-  <link rel="stylesheet" href="/css/style.css">
-  <script src="/js/inicio.js" defer></script>
-</head>
-<body>
-  <header class="cabecalho">
-    <span class="marca" aria-hidden="true">A</span>
-    <span>Aluguel de automóveis</span>
-  </header>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aluguel de automóveis</title>
+    <link rel="stylesheet" href="/css/style.css" />
+    <script src="/js/inicio.js" defer></script>
+  </head>
+  <body>
+    <header class="cabecalho">
+      <span class="marca" aria-hidden="true">A</span>
+      <span>Aluguel de automóveis</span>
+    </header>
 
-  <main>
-    <nav id="acesso-usuario" class="acoes" aria-label="Conta"><a class="voltar" href="/entrar">Entrar</a><a class="voltar" href="/cadastro">Criar conta</a></nav>
-    <p id="erro-sessao" role="status"></p>
-    <p class="etiqueta">Projeto em desenvolvimento</p>
-    <h1>Aluguel de automóveis</h1>
-    <p class="descricao">Gestão de clientes, automóveis e pedidos de aluguel.</p>
+    <main>
+      <nav id="acesso-usuario" class="acoes" aria-label="Conta">
+        <a class="voltar" href="/entrar">Entrar</a>
+        <a class="voltar" href="/cadastro">Criar conta</a>
+      </nav>
+      <p id="erro-sessao" role="status"></p>
+      <p class="etiqueta">Trabalho Prático 2 — Aplicação Final</p>
+      <h1>Aluguel de automóveis</h1>
+      <p class="descricao">Gestão de clientes, automóveis e pedidos de aluguel.</p>
 
-    <section class="aviso" aria-labelledby="aviso-titulo">
-      <h2 id="aviso-titulo">Clientes</h2>
-      <p id="descricao-clientes">Cadastre e consulte os dados dos clientes e seus vínculos empregatícios.</p>
-      <div class="acoes">
-        <a id="consultar-clientes" class="botao" href="/clientes">Consultar clientes</a>
-        <a class="voltar" href="/clientes/novo">Cadastrar cliente</a>
-      </div>
-    </section>
-    <section id="area-agente" class="aviso" aria-labelledby="agente-titulo" hidden>
-      <h2 id="agente-titulo">Agente</h2>
-      <p>Cadastre ou atualize os dados da empresa ou do banco que você representa.</p>
-      <div class="acoes">
-        <a class="botao" href="/agentes">Dados do agente</a>
-        <a class="botao" href="/avaliacoes">Avaliar pedidos</a>
-        <a id="acesso-creditos" class="botao" href="/creditos" hidden>Contratos de crédito</a>
-      </div>
-    </section>
-    <section class="aviso" aria-labelledby="automoveis-titulo">
-      <h2 id="automoveis-titulo">Automóveis</h2>
-      <p>Consulte os veículos cadastrados e seus proprietários.</p>
-      <a class="botao" href="/automoveis">Consultar automóveis</a>
-    </section>
-    <section id="area-pedidos" class="aviso" aria-labelledby="pedidos-titulo" hidden>
-      <h2 id="pedidos-titulo">Meus pedidos</h2>
-      <p>Solicite um aluguel e acompanhe o status dos seus pedidos.</p>
-      <a class="botao" href="/pedidos">Consultar meus pedidos</a>
-    </section>
-  </main>
-</body>
+      <section class="aviso" aria-labelledby="aviso-titulo">
+        <h2 id="aviso-titulo">Clientes</h2>
+        <p id="descricao-clientes">
+          Cadastre e consulte os dados dos clientes e seus vínculos empregatícios.
+        </p>
+        <div class="acoes">
+          <a id="consultar-clientes" class="botao" href="/clientes">Consultar clientes</a>
+          <a class="voltar" href="/clientes/novo">Cadastrar cliente</a>
+        </div>
+      </section>
+      <section id="area-agente" class="aviso" aria-labelledby="agente-titulo" hidden>
+        <h2 id="agente-titulo">Agente</h2>
+        <p>Cadastre ou atualize os dados da empresa ou do banco que você representa.</p>
+        <div class="acoes">
+          <a class="botao" href="/agentes">Dados do agente</a>
+          <a class="botao" href="/avaliacoes">Avaliar pedidos</a>
+          <a id="acesso-creditos" class="botao" href="/creditos" hidden>Contratos de crédito</a>
+        </div>
+      </section>
+      <section class="aviso" aria-labelledby="automoveis-titulo">
+        <h2 id="automoveis-titulo">Automóveis</h2>
+        <p>Consulte os veículos cadastrados e seus proprietários.</p>
+        <a class="botao" href="/automoveis">Consultar automóveis</a>
+      </section>
+      <section id="area-pedidos" class="aviso" aria-labelledby="pedidos-titulo" hidden>
+        <h2 id="pedidos-titulo">Meus pedidos</h2>
+        <p>Solicite um aluguel e acompanhe o status dos seus pedidos.</p>
+        <a class="botao" href="/pedidos">Consultar meus pedidos</a>
+      </section>
+    </main>
+  </body>
 </html>

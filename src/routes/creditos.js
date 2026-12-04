@@ -1,6 +1,16 @@
 import { Router } from 'express'
 import { exigirAcesso, exigirAgente, exigirBanco } from '../middlewares/autenticacao.js'
-import { mostrarLista, mostrarFormulario, mostrarDetalhes, listarCreditos, listarPedidos, consultarCredito, criarCredito, editarCredito, excluirCredito } from '../controllers/creditos.js'
+import {
+  mostrarLista,
+  mostrarFormulario,
+  mostrarDetalhes,
+  listarCreditos,
+  listarPedidos,
+  consultarCredito,
+  criarCredito,
+  editarCredito,
+  excluirCredito
+} from '../controllers/creditos.js'
 
 const router = Router()
 const banco = [exigirAcesso, exigirAgente, exigirBanco]

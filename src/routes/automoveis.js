@@ -1,8 +1,15 @@
 import { Router } from 'express'
 import { exigirAcesso, exigirAgente } from '../middlewares/autenticacao.js'
 import {
-  mostrarLista, mostrarFormulario, mostrarDetalhes, listarAutomoveis,
-  consultarAutomovel, listarProprietarios, cadastrarAutomovel, atualizarAutomovel, excluirAutomovel
+  mostrarLista,
+  mostrarFormulario,
+  mostrarDetalhes,
+  listarAutomoveis,
+  consultarAutomovel,
+  listarProprietarios,
+  cadastrarAutomovel,
+  atualizarAutomovel,
+  excluirAutomovel
 } from '../controllers/automoveis.js'
 
 const router = Router()

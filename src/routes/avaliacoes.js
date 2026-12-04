@@ -1,6 +1,14 @@
 import { Router } from 'express'
 import { exigirAcesso, exigirAgente } from '../middlewares/autenticacao.js'
-import { mostrarLista, mostrarAvaliacao, listarPendentes, consultarPedido, avaliarPedido, listarMeusPedidos, executarContrato } from '../controllers/avaliacoes.js'
+import {
+  mostrarLista,
+  mostrarAvaliacao,
+  listarPendentes,
+  consultarPedido,
+  avaliarPedido,
+  listarMeusPedidos,
+  executarContrato
+} from '../controllers/avaliacoes.js'
 
 const router = Router()
 const agente = [exigirAcesso, exigirAgente]
