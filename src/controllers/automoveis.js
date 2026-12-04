@@ -3,6 +3,7 @@ import { isObjectIdOrHexString } from 'mongoose'
 import Automovel from '../models/automovel.js'
 import Cliente from '../models/cliente.js'
 import Agente from '../models/agente.js'
+import Pedido from '../models/pedido.js'
 
 function obterDados(corpo = {}) {
   return {
@@ -107,8 +108,12 @@ export async function atualizarAutomovel(req, res) {
 export async function excluirAutomovel(req, res) {
   if (!isObjectIdOrHexString(req.params.id)) return res.status(400).json({ erros: ['Identificador de automóvel inválido.'] })
   try {
-    const automovel = await Automovel.findByIdAndDelete(req.params.id)
+    const automovel = await Automovel.findById(req.params.id)
     if (!automovel) return res.status(404).json({ erros: ['Automóvel não encontrado.'] })
+    if (await Pedido.exists({ automovel: automovel._id })) {
+      return res.status(409).json({ erros: ['Este automóvel possui pedidos de aluguel e não pode ser excluído.'] })
+    }
+    await automovel.deleteOne()
     res.json({ mensagem: 'Automóvel excluído com sucesso.' })
   } catch {
     res.status(500).json({ erros: ['Não foi possível excluir o automóvel. Tente novamente.'] })

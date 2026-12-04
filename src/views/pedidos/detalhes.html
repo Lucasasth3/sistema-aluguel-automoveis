@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pedido de aluguel | Aluguel de automóveis</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="/js/detalhes-pedido.js" defer></script>
+</head>
+<body>
+  <header class="cabecalho"><span class="marca" aria-hidden="true">A</span><a href="/">Aluguel de automóveis</a></header>
+  <main>
+    <a class="voltar" href="/pedidos">Voltar aos pedidos</a>
+    <h1>Pedido de aluguel</h1>
+    <p id="mensagem" role="status">Carregando pedido...</p>
+    <noscript>Ative o JavaScript para consultar o pedido.</noscript>
+    <section id="detalhes" class="painel" aria-label="Dados do pedido" hidden>
+      <dl class="dados-cliente">
+        <div><dt>Cliente solicitante</dt><dd id="cliente"></dd></div>
+        <div><dt>Automóvel</dt><dd id="automovel"></dd></div>
+        <div><dt>Período de aluguel</dt><dd id="periodo"></dd></div>
+        <div><dt>Criado em</dt><dd id="criado-em"></dd></div>
+        <div><dt>Status</dt><dd id="status"></dd></div>
+        <div><dt>Agente responsável</dt><dd id="agente"></dd></div>
+      </dl>
+      <p class="acoes">
+        <a id="editar-pedido" class="botao" hidden>Editar pedido</a>
+        <button id="cancelar-pedido" class="botao botao-excluir" type="button" hidden>Cancelar pedido</button>
+      </p>
+    </section>
+  </main>
+</body>
+</html>

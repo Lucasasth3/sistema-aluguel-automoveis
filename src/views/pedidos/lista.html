@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meus pedidos | Aluguel de automóveis</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="/js/lista-pedidos.js" defer></script>
+</head>
+<body>
+  <header class="cabecalho"><span class="marca" aria-hidden="true">A</span><a href="/">Aluguel de automóveis</a></header>
+  <main>
+    <a class="voltar" href="/">Voltar ao início</a>
+    <h1>Meus pedidos</h1>
+    <p class="descricao">Acompanhe seus pedidos de aluguel e o status de cada solicitação.</p>
+    <a class="botao" href="/pedidos/novo">Solicitar aluguel</a>
+    <p id="mensagem" role="status">Carregando pedidos...</p>
+    <noscript>Ative o JavaScript para consultar os pedidos.</noscript>
+    <div id="tabela-container" class="tabela-container" hidden>
+      <table>
+        <caption class="sr-only">Pedidos de aluguel do cliente</caption>
+        <thead><tr><th scope="col">Automóvel</th><th scope="col">Período</th><th scope="col">Status</th><th scope="col">Consulta</th></tr></thead>
+        <tbody id="pedidos"></tbody>
+      </table>
+    </div>
+  </main>
+</body>
+</html>

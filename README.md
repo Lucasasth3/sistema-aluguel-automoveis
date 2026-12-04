@@ -4,7 +4,7 @@ Projeto acadêmico de gestão de pedidos de aluguel de automóveis.
 
 ## Estado atual
 
-Servidor Express com HTML, CSS e JavaScript, conexão com MongoDB e cadastro, consulta, edição e exclusão de clientes com até três vínculos empregatícios. Cadastro de usuários, login, logout, restrições por perfil e cadastro completo de agentes e automóveis implementados.
+Servidor Express com HTML, CSS e JavaScript, conexão com MongoDB e cadastro, consulta, edição e exclusão de clientes com até três vínculos empregatícios. Cadastro de usuários, login, logout, restrições por perfil e cadastro completo de agentes e automóveis e pedidos de aluguel por clientes implementados.
 
 ## Estrutura
 
@@ -106,3 +106,11 @@ O cadastro da instituição fica associado à conta conectada. É possível cons
 Acesse `/automoveis` para consultar os veículos. Agentes também podem cadastrar, editar e excluir automóveis. O cadastro contém marca, modelo, ano, placa, matrícula ou identificador e proprietário atual. Placa e identificador não podem ser repetidos; a placa é armazenada em maiúsculas, sem espaços ou hífen.
 
 O proprietário deve existir no cadastro de clientes ou de agentes. A referência identifica o cliente, a empresa ou o banco pelo nome, sem copiar os dados pessoais para o automóvel. Para excluir um proprietário que possui veículos, primeiro transfira a propriedade ou exclua os automóveis vinculados.
+
+## Pedidos de aluguel
+
+Entre como cliente, complete seus dados pessoais e acesse **Meus pedidos** na página inicial, ou `/pedidos`. Para solicitar um aluguel, escolha um automóvel e informe início e fim do período. O fim pode ser igual ou posterior ao início. A data de criação e o cliente solicitante são definidos pelo servidor.
+
+O status inicial **Pendente** significa aguardando análise. O cliente pode consultar apenas seus próprios pedidos, editar o automóvel ou período enquanto o pedido estiver pendente e cancelar uma solicitação. Um pedido cancelado permanece na consulta, não pode ser editado nem retornar à análise por uma alteração do cliente. Datas e status aparecem na lista e nos detalhes.
+
+Clientes e automóveis com pedidos associados não podem ser excluídos, para preservar as referências. Avaliação financeira por agentes, confirmação da execução e contratos de crédito ainda não foram implementados.

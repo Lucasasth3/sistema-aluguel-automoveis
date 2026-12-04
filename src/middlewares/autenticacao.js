@@ -18,3 +18,11 @@ export function exigirAgente(req, res, next) {
 
   res.status(403).send('Esta página é permitida somente para agentes.')
 }
+
+export function exigirCliente(req, res, next) {
+  if (req.session.usuario.perfil === 'cliente') return next()
+  if (req.path.startsWith('/api/')) {
+    return res.status(403).json({ erros: ['Esta operação é permitida somente para clientes.'] })
+  }
+  res.status(403).send('Esta página é permitida somente para clientes.')
+}

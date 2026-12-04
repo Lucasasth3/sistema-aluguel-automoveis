@@ -28,6 +28,7 @@ async function carregarSessao() {
     })
 
     document.querySelector('#area-agente').hidden = usuario.perfil !== 'agente'
+    document.querySelector('#area-pedidos').hidden = usuario.perfil !== 'cliente'
 
     if (usuario.perfil === 'cliente') {
       document.querySelector('#aviso-titulo').textContent = 'Meus dados'
