@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clientes | Aluguel de automóveis</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="/js/lista-clientes.js" defer></script>
+</head>
+<body>
+  <header class="cabecalho">
+    <span class="marca" aria-hidden="true">A</span>
+    <a href="/">Aluguel de automóveis</a>
+  </header>
+  <main>
+    <a class="voltar" href="/">Voltar ao início</a>
+    <h1>Clientes</h1>
+    <p class="descricao">Consulte os clientes cadastrados e seus dados completos.</p>
+    <a class="botao" href="/clientes/novo">Cadastrar cliente</a>
+    <p id="mensagem" role="status">Carregando clientes...</p>
+    <noscript>Ative o JavaScript para consultar os clientes.</noscript>
+    <div class="tabela-container" id="tabela-container" hidden>
+      <table>
+        <caption class="sr-only">Clientes cadastrados</caption>
+        <thead>
+          <tr><th scope="col">Nome</th><th scope="col">CPF</th><th scope="col">Profissão</th><th scope="col">Consulta</th></tr>
+        </thead>
+        <tbody id="clientes"></tbody>
+      </table>
+    </div>
+  </main>
+</body>
+</html>

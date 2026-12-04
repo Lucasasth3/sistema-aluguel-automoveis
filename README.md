@@ -4,7 +4,7 @@ Projeto acadêmico de gestão de pedidos de aluguel de automóveis.
 
 ## Estado atual
 
-Servidor Express com HTML, CSS e JavaScript, conexão com MongoDB e cadastro de clientes com até três vínculos empregatícios. Listagem, edição, exclusão e autenticação ainda não foram implementadas.
+Servidor Express com HTML, CSS e JavaScript, conexão com MongoDB e cadastro e consulta de clientes com até três vínculos empregatícios. Edição, exclusão e autenticação ainda não foram implementadas.
 
 ## Estrutura
 
@@ -61,3 +61,11 @@ O Express entrega as páginas HTML. O formulário usa `fetch` para enviar JSON a
 ## Cadastro de clientes
 
 Acesse http://localhost:3000/clientes/novo. O [roteiro de validação](docs/validacao-clientes.md) descreve como conferir o cadastro, a persistência e os erros de preenchimento.
+
+## Consulta de clientes
+
+Acesse http://localhost:3000/clientes para ver a lista em ordem alfabética. O link **Ver dados** abre os dados pessoais e os vínculos empregatícios do cliente, com os rendimentos em reais.
+
+As páginas HTML usam `GET /api/clientes` para a lista e `GET /api/clientes/:id` para os detalhes. Um identificador inválido recebe HTTP 400; um cliente inexistente recebe HTTP 404. A lista exibe uma mensagem quando não há cadastros.
+
+Esta versão é um incremento local: as rotas ainda não têm autenticação. A restrição por perfil será implementada antes da entrega final.

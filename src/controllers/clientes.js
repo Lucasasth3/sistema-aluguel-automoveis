@@ -1,4 +1,5 @@
 import { fileURLToPath } from 'node:url'
+import { isObjectIdOrHexString } from 'mongoose'
 import Cliente from '../models/cliente.js'
 
 const formulario = fileURLToPath(new URL('../views/clientes/novo.html', import.meta.url))
@@ -70,5 +71,40 @@ export async function cadastrarCliente(req, res) {
     res.status(500).json({
       erros: ['Não foi possível salvar o cliente. Tente novamente.']
     })
+  }
+}
+
+export function mostrarLista(_req, res) {
+  res.sendFile(fileURLToPath(new URL('../views/clientes/lista.html', import.meta.url)))
+}
+
+export function mostrarDetalhes(_req, res) {
+  res.sendFile(fileURLToPath(new URL('../views/clientes/detalhes.html', import.meta.url)))
+}
+
+export async function listarClientes(_req, res) {
+  try {
+    const clientes = await Cliente.find().select('nome cpf profissao').sort({ nome: 1 }).lean()
+    res.json(clientes)
+  } catch {
+    res.status(500).json({ erros: ['Não foi possível consultar os clientes. Tente novamente.'] })
+  }
+}
+
+export async function consultarCliente(req, res) {
+  if (!isObjectIdOrHexString(req.params.id)) {
+    return res.status(400).json({ erros: ['Identificador de cliente inválido.'] })
+  }
+
+  try {
+    const cliente = await Cliente.findById(req.params.id).select('-__v').lean()
+
+    if (!cliente) {
+      return res.status(404).json({ erros: ['Cliente não encontrado.'] })
+    }
+
+    res.json(cliente)
+  } catch {
+    res.status(500).json({ erros: ['Não foi possível consultar o cliente. Tente novamente.'] })
   }
 }

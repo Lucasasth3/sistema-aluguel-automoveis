@@ -43,3 +43,12 @@ Abra as ferramentas do navegador com F12 e a aba **Network/Rede**. Ao cadastrar,
 
 Execute `git status`. O `.env` não deve aparecer e `.env.example` deve continuar sem credenciais.
 Esta etapa cadastra clientes. Listagem, edição, exclusão e autenticação serão implementadas depois.
+
+## Consulta
+
+1. Abra `/clientes` e confira os registros em ordem alfabética.
+2. Clique em **Ver dados** e confira nome, CPF, RG, endereço, profissão e vínculos com os dados cadastrados.
+3. Consulte um cliente sem vínculos e confira a mensagem correspondente.
+4. Abra `/clientes/000000000000000000000000` e confira a mensagem de cliente não encontrado.
+5. Pela aba Network, confira que as consultas usam GET e que um identificador inválido em `/api/clientes/abc` recebe HTTP 400.
+6. Confira a lista em uma janela estreita: a tabela deve permitir rolagem horizontal sem cortar as ações.
